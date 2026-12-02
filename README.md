@@ -1,9 +1,12 @@
 # MTEC3200_Project2_GAA
 # HereToHelp
 
+**Expo link:** _[add before final class — see "Share a link" below]_
+**Demo video:** _[add the screen recording link before final class]_
+
 A volunteering app that connects people who need a hand with everyday things to neighbors nearby who are willing to help.
 
-**Live link:** [TBD — Expo link + screen recording once the prototype is built]
+<img src="assets/brand/logo-mark.png" width="80" alt="HereToHelp logo: a map pin with a heart, held by two hands">
 
 ## Team
 
@@ -11,53 +14,89 @@ A volunteering app that connects people who need a hand with everyday things to 
 
 ## Problem
 
-_Draft — to be revised after interviews (see `docs/synthesis.md`)._
+People have more free time than they realize, but often struggle to find meaningful ways to spend it. Meanwhile, people in their communities need help with small everyday tasks, and asking a stranger feels awkward or unsafe. Final problem statement and HMW: `docs/synthesis.md`.
 
-People in a neighborhood sometimes need help with small, everyday tasks they can't easily do alone, while others nearby would be willing to help but never find out who needs it or when. Asking can feel awkward or like a burden, and offers of help often go unnoticed, so needs go unmet even when help is close by.
+## What it does
 
-## Platform
+- **Create an account** (saved on the phone) and sign in or out
+- **Near You:** an illustrated neighborhood map with a heart pin for each open request
+- **Requests:** one card at a time. Pass, or tap the heart to offer help
+- **Ask for a hand:** post what you need, when, and the general area
+- **Messages:** a chat opens with the person you're helping
+- **Safety:** Bring a buddy (name someone you trust before you meet) and Report (also blocks)
+- **Me:** your requests (mark done, remove), sign out
 
-Native app built with [Expo](https://expo.dev) (React Native) and Expo Router. Screens live in `src/app/`; each file there is a screen.
+Data is saved on the phone (AsyncStorage) and survives closing the app. Every screen has empty and error states. Details: `PRD.md`.
 
 ## How to run
 
-1. Install the **Expo Go** app on your phone (App Store or Google Play).
+1. Install **Expo Go** on your phone (App Store or Google Play).
 2. Install dependencies (first time only):
-
    ```bash
    npm install
    ```
-
 3. Start the app:
-
    ```bash
    npx expo start
    ```
+   On campus wifi, or if your phone can't connect: `npx expo start --tunnel`
+4. Scan the QR code with the iPhone Camera, or with Expo Go on Android.
 
-   On campus wifi, or if your phone can't connect, use the tunnel instead:
+On Windows you can also double-click `start-app.bat`, if you have it in this folder. It's a local helper and isn't committed.
 
-   ```bash
-   npx expo start --tunnel
-   ```
+**Testing tips**
+- Five **demo neighbors** fill the map on first launch and reply once to your first message.
+- To test both sides of a request on one phone, create a second account: Me → Sign out → Get started.
+- **Me → Reset app (testing)** erases everything on the phone and starts fresh.
 
-4. Scan the QR code in the terminal with the Camera app (iPhone) or Expo Go (Android).
-5. Edit a file in `src/app/` and save. The app on your phone updates automatically.
+Checks: `npx tsc --noEmit` (types) and `npx expo lint` (lint).
 
-Useful commands: `npx expo lint` (lint), `npx expo install <package>` (add a package with compatible versions), `npx expo-doctor` (diagnose setup problems).
+### Share a link
+
+- **Expo link (live while the server runs):** `npx expo start --tunnel` prints an `exp://` link. Paste it at the top of this README for the demo.
+- **Expo link that stays up:** this needs a free Expo account. Run `npx eas-cli@latest update` and follow the prompts, then paste the update link here.
+- **Demo video:** screen-record the core flow on your phone (sign up → find a request → I can help → send a message).
+
+## Repo
+
+```
+README.md            this file
+PRD.md               product requirements
+AGENTS.md            rules for AI coding agents
+PROGRESS.md          running log of every change
+reflection.md        final reflection (written by me)
+.github/skills/      step-by-step skills for this repo
+src/app/             screens (Expo Router)
+src/components/      shared UI in the brand style
+src/lib/             data: store, storage, auth, seed, types
+src/constants/       brand tokens
+assets/brand/        logo, mascot, scenes, app icon
+docs/                research, design and testing
+```
 
 ## Docs
 
 **Research**
 - Stakeholder map: `docs/stakeholder_map.png`
 - Interview script: `docs/interview_script.md`
-- Recruiting message + consent statement: `docs/recruiting_script.md`
-- Interview notes template: `docs/interview_template.md`
-- Interviews (solo goal: 5, including people outside my circle): `docs/P1_YYYY-MM-DD.md` …
+- Recruiting message and consent: `docs/recruiting_script.md`
+- Interview notes: `docs/P1_YYYY-MM-DD.md` … (template: `docs/interview_template.md`)
+- Synthesis: `docs/synthesis.md`
 
-**Design and testing**
+**Design**
 - MVP: `docs/mvp.md`
+- Platform decision: `docs/platform-decision.md`
+- Storyboard feedback: `docs/storyboard-feedback-P#.md` (template: `docs/storyboard-feedback-template.md`)
 - Wireframes: `docs/wireframes.md`, `docs/wireframes/`, `docs/wireframe-slides.html`
-- Prototype test: `docs/prototype-test.md`
+- Brand: `docs/brand/`
+
+**Testing**
+- Paper prototype test: `docs/prototype-test.md`
+- Usability tests: `docs/usability-test-P#.md` (template: `docs/usability-test-template.md`)
+
+**Build**
+- System diagram: `docs/system-diagram.md`
+- Prompting log: `docs/prompting-log.md`
 
 ## Privacy
 

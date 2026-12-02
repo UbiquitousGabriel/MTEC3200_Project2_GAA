@@ -1,3 +1,35 @@
+# AGENTS.md — HereToHelp
+
+Instructions for any AI coding agent (Claude, Copilot, etc.) working in this repo.
+
+## The project
+
+HereToHelp is a volunteering app: people ask neighbors for a hand with small everyday tasks, and neighbors with free time offer to help. MTEC3200 Project 2, solo, by Gabriel A. Aguilar. Read `PRD.md` first, then `docs/system-diagram.md`.
+
+## Project rules
+
+1. **Spec before code.** Check the change against `PRD.md`. If it adds or changes a feature, update `PRD.md` in the same change.
+2. **Update `PROGRESS.md` after every code change.** Add a dated entry: what changed, which files, how it was checked, and what's next.
+3. **One source of truth for data.** All reads and writes go through `src/lib/store.tsx` (`useApp()`). Screens never call AsyncStorage directly. Every new action must:
+   - validate its input and return `{ ok: false, error }` with a plain-language message when something is wrong,
+   - change data only through `commit()`, which saves first and then updates state.
+4. **Every screen handles empty and error states.** Use `EmptyState` and `ErrorBanner` from `src/components/ui.tsx`.
+5. **Brand.** Use the tokens in `src/constants/theme.ts` and the components in `src/components/ui.tsx`. Don't hardcode new colors or fonts. Rules: `docs/brand/README.md`.
+6. **Expo Go only.** Don't add packages with native code that Expo Go doesn't include. Pick versions from `node_modules/expo/bundledNativeModules.json`.
+7. **Privacy.** Never put participant names or contact details in code, seed data or docs. Participants are P1, P2, … Never commit `.env` files or keys.
+8. **Explainable code.** Gabriel defends this code without AI. Prefer simple, commented code over clever code, and keep the system diagram accurate when the structure changes (`docs/system-diagram.mmd`).
+9. **Before calling a task done:** `npx tsc --noEmit` and `npx expo lint` both pass, and the change is tested in Expo Go.
+
+## Project skills
+
+`.github/skills/` has step-by-step skills for this repo:
+- `add-screen` — add a new screen in the HereToHelp style
+- `add-store-action` — add a new saved action to the store
+
+---
+
+## Expo guidance (from the Expo template)
+
 This is an Expo/React Native mobile application. Prioritize mobile-first patterns, performance, and cross-platform compatibility.
 
 ## Expo has changed — do not trust your training data

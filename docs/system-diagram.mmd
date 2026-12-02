@@ -1,0 +1,23 @@
+flowchart TB
+  subgraph Phone["Phone running Expo Go"]
+    direction TB
+    subgraph Screens["Screens — src/app (Expo Router: every file is a screen)"]
+      direction LR
+      A["Accounts<br/>welcome.tsx<br/>sign-up.tsx<br/>sign-in.tsx"]
+      T["Tabs — (tabs)/<br/>near-you.tsx · map<br/>requests.tsx · pass / I can help<br/>ask.tsx · create request<br/>messages.tsx<br/>me.tsx · my requests, sign out"]
+      D["Details<br/>request/[id].tsx · details, report<br/>chat/[id].tsx · messages,<br/>bring a buddy, report"]
+    end
+    UI["src/components + src/constants<br/>ui.tsx · TabBar.tsx · RequestCard.tsx<br/>theme.ts (brand tokens)"]
+    ST["src/lib/store.tsx — AppProvider + useApp()<br/>1. validate the input<br/>2. build the next AppData<br/>3. commit(): save first, then update state"]
+    AU["src/lib/auth.ts<br/>SHA-256 password hash<br/>(expo-crypto)"]
+    SG["src/lib/storage.ts<br/>loadData · saveData · resetData"]
+    SD["src/lib/seed.ts<br/>5 demo neighbors + requests<br/>one auto-reply each"]
+    AS[("AsyncStorage on the phone<br/>key heretohelp:data:v1<br/>one JSON value: users, requests,<br/>threads, reports, passed, blocked")]
+  end
+  Screens -- "tap → action: signUp · signIn · createRequest · passRequest<br/>offerHelp · sendMessage · setBuddy · reportUser · markDone" --> ST
+  ST -- "new data → screens re-render<br/>(or an error message to show)" --> Screens
+  Screens -.- UI
+  ST --> AU
+  ST -- "commit()" --> SG
+  SG <-- "getItem / setItem" --> AS
+  SG -- "first launch only" --> SD
