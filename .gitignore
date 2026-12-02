@@ -41,3 +41,6 @@ example
 # generated native folders
 /ios
 /android
+
+# local helper script (runs the app on Windows)
+start-app.bat
