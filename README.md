@@ -1,7 +1,8 @@
 # MTEC3200_Project2_GAA
 # HereToHelp
 
-**Expo link:** _[add before final class — see "Share a link" below]_
+**Live app:** https://heretohelp.vercel.app (opens on any phone or computer; Supabase keeps the data)
+**Expo link:** _[optional: see "Share a link" below]_
 **Demo video:** _[add the screen recording link before final class]_
 
 A volunteering app that connects people who need a hand with everyday things to neighbors nearby who are willing to help.

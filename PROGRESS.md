@@ -4,6 +4,32 @@ Running log of code and design changes, newest first. The AI agent adds an entry
 
 ---
 
+## 2026-12-08 — Live on Vercel, Supabase project set up
+
+**What changed**
+- Created the Supabase project **HereToHelp** (free plan) and ran `supabase/schema.sql` and `supabase/seed.sql` in its SQL Editor. Turned off "Confirm email" so new accounts can sign in right away.
+- Added `grant` lines to `schema.sql` so signed-in users can reach the tables (the policies still decide which rows).
+- Deployed to Vercel as **heretohelp** from the `main` branch, with `EXPO_PUBLIC_SUPABASE_URL` and `EXPO_PUBLIC_SUPABASE_KEY` set in Vercel → Settings → Environment Variables. Live at https://heretohelp.vercel.app. Every push to `main` redeploys it.
+
+**How it was checked**
+- A database test in the SQL Editor ran as a pretend signed-in user, then rolled everything back. 13 of 13 checks passed:
+  - sign-up trigger makes a profile
+  - sees requests and profiles
+  - posts a request
+  - I can help opens a chat and matches the request
+  - demo neighbor replies
+  - buddy saves
+  - helper marks done
+  - can't help on own request
+  - can't post as someone else
+  - can't delete someone else's request
+  - signed-out visitors can't read anything
+- Afterwards the counts were back to 5 profiles, 6 requests, 0 chats and 0 accounts.
+- On the live site, Welcome, Sign up and its error messages load with no console errors. The site reaches Supabase Auth, and sign-ups are on with email confirmation off.
+- Not yet done by a person: signing up and using the app end to end on the live link and in Expo Go. Claude doesn't type passwords on live sites.
+
+---
+
 ## 2026-12-08 — Shared data with Supabase, web version for Vercel
 
 **What changed**
@@ -19,7 +45,7 @@ Running log of code and design changes, newest first. The AI agent adds an entry
 
 **Note:** the Class 13 slides say to talk to the instructor before using Supabase in a native app. Gabriel to confirm with Prof. Dora.
 
-**How it was checked:** typecheck and lint pass; web and Android exports build. Tested against the live Supabase project once it was set up (see the next entry).
+**How it was checked:** typecheck and lint pass; web and Android exports build. Live checks are in the next entry.
 
 ---
 
