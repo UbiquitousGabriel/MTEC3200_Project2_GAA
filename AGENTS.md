@@ -1,73 +1,75 @@
-# AGENTS.md — HereToHelp
+# AGENTS.md
 
-Instructions for any AI coding agent (Claude, Copilot, etc.) working in this repo.
+Instructions the AI follows for every task in this project.
 
-## The project
+## Project overview
 
-HereToHelp is a volunteering app: people ask neighbors for a hand with small everyday tasks, and neighbors with free time offer to help. MTEC3200 Project 2, solo, by Gabriel A. Aguilar. Read `PRD.md` first, then `docs/system-diagram.md`.
+HereToHelp is a phone app that connects people who need a hand with small everyday tasks to neighbors nearby who have free time to help. Full details are in `PRD.md`.
 
-## Project rules
+Read `PRD.md` before starting any task.
 
-1. **Spec before code.** Check the change against `PRD.md`. If it adds or changes a feature, update `PRD.md` in the same change.
-2. **Update `PROGRESS.md` after every code change.** Add a dated entry: what changed, which files, how it was checked, and what's next.
-3. **One source of truth for data.** All reads and writes go through `src/lib/store.tsx` (`useApp()`). Screens never call AsyncStorage directly. Every new action must:
-   - validate its input and return `{ ok: false, error }` with a plain-language message when something is wrong,
-   - change data only through `commit()`, which saves first and then updates state.
-4. **Every screen handles empty and error states.** Use `EmptyState` and `ErrorBanner` from `src/components/ui.tsx`.
-5. **Brand.** Use the tokens in `src/constants/theme.ts` and the components in `src/components/ui.tsx`. Don't hardcode new colors or fonts. Rules: `docs/brand/README.md`.
-6. **Expo Go only.** Don't add packages with native code that Expo Go doesn't include. Pick versions from `node_modules/expo/bundledNativeModules.json`.
-7. **Privacy.** Never put participant names or contact details in code, seed data or docs. Participants are P1, P2, … Never commit `.env` files or keys.
-8. **Explainable code.** Gabriel defends this code without AI. Prefer simple, commented code over clever code, and keep the system diagram accurate when the structure changes (`docs/system-diagram.mmd`).
-9. **Before calling a task done:** `npx tsc --noEmit` and `npx expo lint` both pass, and the change is tested in Expo Go.
+## Tech stack
 
-## Project skills
+**Native app**
 
-`.github/skills/` has step-by-step skills for this repo:
-- `add-screen` — add a new screen in the HereToHelp style
-- `add-store-action` — add a new saved action to the store
-
----
-
-## Expo guidance (from the Expo template)
-
-This is an Expo/React Native mobile application. Prioritize mobile-first patterns, performance, and cross-platform compatibility.
-
-## Expo has changed — do not trust your training data
-
-Expo ships breaking changes every SDK release. APIs you remember are likely renamed, moved, or removed. Before writing any code that touches an Expo, EAS, or React Native API:
-
-1. Read the major version of the `expo` package in `package.json`.
-2. Fetch the matching versioned docs: `https://docs.expo.dev/versions/v<major>.0.0/`
-3. For anything else, fetch https://docs.expo.dev/llms.txt — an index of all Expo docs with corrections to common LLM misconceptions. Follow its links to the specific page you need; never answer from memory.
+- Expo (React Native), SDK 58, with Expo Router (screens live in `src/app/`)
+- Runs in Expo Go
+- No component library. Shared components are in `src/components/ui.tsx`, styled with the tokens in `src/constants/theme.ts`
+- Data storage: AsyncStorage (`@react-native-async-storage/async-storage`), saved on the phone. Fields are listed in `DATABASE-SCHEMA.md`
+- Fonts: Baloo 2, Nunito and Kalam (`@expo-google-fonts`). Icons: Ionicons (`@expo/vector-icons`). Password hashing: `expo-crypto`
 
 ## Commands
 
-Use `bunx` instead of `npx` if the project uses bun (`bun.lock` present).
+- **Run the app:** `npx expo start` (scan the QR code with Expo Go). Use `npx expo start --tunnel` if the phone can't connect on campus wifi
+- **Build:** `npx expo export` (checks that the app bundles). Typecheck with `npm run typecheck`, lint with `npm run lint`
+- **Install a package:** `npx expo install <package>`
 
-```bash
-npx expo install <package>  # ALWAYS use instead of npm/yarn/pnpm/bun add — resolves SDK-compatible versions
-npx expo start              # start the dev server
-npx expo lint               # lint
-npx tsc --noEmit            # typecheck
-npx expo-doctor             # diagnose dependency and config issues
-npx expo install --fix      # fix incompatible package versions
-```
+## Project structure
 
-Run lint and typecheck before declaring any task done.
+- `docs/`: research, design, and testing files. Do not edit
+- `src/app/`: one file per screen. `(tabs)/` holds the five tab screens; `request/[id].tsx` and `chat/[id].tsx` are detail screens
+- `src/components/`: shared building blocks (`ui.tsx`, `RequestCard.tsx`, `TabBar.tsx`)
+- `src/lib/`: data. `types.ts` (shapes), `sample-data.ts` (demo neighbors), `storage.ts` (AsyncStorage), `store.tsx` (every action that reads or changes data)
+- `src/constants/`: brand tokens (`theme.ts`) and report reasons
+- `assets/brand/`: logo, Buddy mascot, category stickers, icon and splash
+- `.github/skills/`: step-by-step skills for this repo (`add-screen`, `add-store-action`)
 
-## Navigation & Routing
+## Working rules
 
-- Use **Expo Router** for all navigation. Routes live in `src/app/` — every file there is a screen, `_layout.tsx` files define navigators. Keep non-route code (components, hooks, utils) outside `src/app/`.
-- Import `Link`, `router`, and `useLocalSearchParams` from `expo-router`.
-- Docs: https://docs.expo.dev/router/introduction.md
+- Work on one screen or feature at a time
+- Stop after each step so I can test before you continue
+- Explain every change in plain language, including which files changed and why
+- Ask before adding a new dependency
+- Do not change files unrelated to the current task
+- Do not add features that are not in `PRD.md`
+- Keep the code simple. Choose the clearest solution over the most advanced one
+- Never put API keys or passwords in code. Use `.env.local`
+- After every code change, add a dated entry to `PROGRESS.md` describing what changed
+- All reads and writes go through `useApp()` in `src/lib/store.tsx`. Screens never call AsyncStorage directly
+- Every new action checks its input and returns `{ ok: false, error }` with a plain-language message when something is wrong
+- Every screen has an empty state and an error state (`EmptyState` and `ErrorBanner` in `src/components/ui.tsx`)
+- Never put research participants' names or contact details in code, sample data or docs. Use P1, P2, …
+- Before calling a task done, `npm run typecheck` and `npm run lint` both pass
 
-## Building with EAS
+## Platform rules
 
-Use EAS to build, sign, and submit the app in the cloud (`eas build`, `eas submit`) and to ship over-the-air updates (`eas update`) — no local Xcode or Android Studio required. Run EAS CLI as `bunx eas-cli <command>` in Bun projects, or `npx eas-cli@latest <command>` otherwise; substitute that for bare `eas` in docs examples.
-Docs: https://docs.expo.dev/eas/index.md
+**Native app**
 
-## Rules
+- Use only libraries that work in Expo Go
+- Do not use custom native code or development builds
+- Do not use features that require a paid developer account
 
-- If `ios/` and `android/` directories do not exist, they are generated (Continuous Native Generation). Never create or edit them by hand — configure native behavior in `app.json` and config plugins.
-- Expo Go only includes its bundled native modules. After adding a library with native code, the app needs a development build: `npx expo run:ios|android` locally, or `eas build --profile development`.
-- Prefer recommended Expo modules over third-party libraries, and check your available skills before adding dependencies. Docs: https://docs.expo.dev/versions/latest/index.md
+## Code style
+
+- Add short comments explaining what each section of code does
+- Use clear, descriptive names for files, functions, and variables
+- Use the colors, fonts and `sticker` style from `src/constants/theme.ts`. Don't hardcode new colors or fonts (brand rules: `docs/brand/README.md`)
+- Brand art is loaded through `images` and `categoryArt` in `src/components/ui.tsx`
+- Prefer simple code that Gabriel can explain without AI. Keep `docs/system-diagram.mmd` accurate when the structure changes
+
+## Out of scope
+
+- Payments or financial transactions
+- Large-scale volunteering events
+- AI recommendations
+- Advanced social features

@@ -1,112 +1,245 @@
-# PRD — HereToHelp
+# PRD: HereToHelp
 
-**A volunteering app that connects people who need a hand with everyday things to neighbors nearby who have time to help.**
+## Summary
 
-Owner: Gabriel A. Aguilar (solo) · MTEC3200 Project 2 · Platform: native app (Expo / React Native, runs in Expo Go)
+HereToHelp is a phone app that connects people who need a hand with small everyday tasks to neighbors nearby who have free time to help. It is for anyone in a neighborhood: one account can both ask for help and offer it.
 
 ## Problem
 
-_Source: `docs/mvp.md`. The final problem statement and How Might We questions live in `docs/synthesis.md` and must be backed by at least 3 participants._
+**Problem statement:**
 
-People have more free time than they realize, but often struggle to find meaningful ways to spend it. Meanwhile, people in their communities need help with small everyday tasks. Asking a stranger feels awkward or unsafe, and offers of help go unnoticed, so needs go unmet even when help is close by.
+> **To fill in from `docs/synthesis.md`** once it is written from the real interview notes. It must be supported by 3 or more participants and name no solution.
 
-## Who it's for
+Working version from `docs/mvp.md` (not yet backed by synthesis): people have more free time than they realize but struggle to find meaningful ways to spend it, while people in their own communities need help with everyday tasks. Asking a stranger feels awkward or unsafe, and offers of help go unnoticed, so needs go unmet even when help is close by.
 
-One account does both. Anyone can ask, and anyone can help.
+**How might we:**
 
-- **Asker:** needs a hand with something small and local: groceries up the stairs, a new phone, a dog walk.
-- **Helper:** has some free time and wants to do something useful nearby.
+> **To fill in from `docs/synthesis.md`.** Working version: How might we help neighbors who have a little free time find people nearby who need a hand, and feel safe meeting them?
 
-## MVP scope
+## Research
 
-| Must-have (from `docs/mvp.md`) | Status | Where |
-|---|---|---|
-| Account creation and login/logout | Built | `sign-up.tsx`, `sign-in.tsx`, Me → Sign out |
-| Create requests for help | Built | `(tabs)/ask.tsx` |
-| Browse and accept requests | Built | `(tabs)/requests.tsx` (pass / I can help), `(tabs)/near-you.tsx` (map) |
-| Basic messaging between matched users | Built | `(tabs)/messages.tsx`, `chat/[id].tsx` |
-| Buddy system and reporting | Built | Chat: Bring a buddy, Report. Request page: Report. Reporting also blocks. |
+- **Participants:** [To fill in: number interviewed and a general description, from `docs/synthesis.md`. Codes only (P1, P2, …), no names.]
+- **Key findings:**
+  - [Finding 1, from `docs/synthesis.md`]
+  - [Finding 2]
+  - [Finding 3]
+- **What surprised us:** [One finding that changed my assumptions, from `docs/synthesis.md`]
 
-Nice-to-haves that made it in: the round, bubbly HereToHelp look and a card stack for browsing. A swipe gesture was left out; the Pass and heart buttons do the same thing.
+Supporting files: interviews, synthesis, journey map, and comparative analysis in `docs/`.
 
-Out of scope: payments, large volunteering events, AI recommendations, advanced social features, ratings, push notifications.
+Prototype test (`docs/prototype-test.md`): the tester called the opening "I need help / I can help" choice a false choice, found the look ugly, didn't like the circles, and said it needed a lot more character. Those notes led to one **Get started** button on the welcome screen and the HereToHelp brand with the Buddy mascot (`docs/brand/`).
 
-## Core flow (the one tested with participants)
+## Users
 
-> You have a free hour this afternoon and want to use it to help someone in your neighborhood. Find a person close by who needs a hand today, and let them know you're on your way.
+One account does both jobs, so there is one user type that plays two roles.
 
-1. Welcome → **Get started** → create an account
-2. **Near You** map or **Requests** → pick a request
-3. **I can help** → a chat with the person who asked opens
-4. Send a message → **done**
+**Neighbor asking for help (asker)**
+
+- **Who they are:** someone who needs a hand with something small and local, such as groceries up the stairs, setting up a phone, a dog walk or a pharmacy pickup.
+- **Goal:** get that one task done by someone nearby they can trust.
+- **Context:** at home or on their block, using their phone, often right when the task comes up.
+
+**Neighbor offering help (helper)**
+
+- **Who they are:** someone with a free hour who wants to do something useful in their neighborhood.
+- **Goal:** find a person close by who needs a hand today and let them know they're coming.
+- **Context:** out and about or at home, using their phone, with a short window of free time.
+
+## Platform
+
+- **Platform:** Native app (Expo / React Native), run in Expo Go.
+- **Why:** from `docs/platform-decision.md`. The problem happens out in the neighborhood and on the go (someone stuck with groceries, a helper on the way home, two people planning a meet-up), so it belongs on the phone people already carry. Expo Go lets testers use their own phones without the App Store.
+
+## Core flow
+
+The one flow that must work from start to finish (the prototype test task: "You have a free hour this afternoon and want to use it to help someone in your neighborhood. Find a person close by who needs a hand today, and let them know you're on your way.").
+
+1. Open the app and tap **Get started**, then create an account.
+2. On **Near You** (map) or **Requests** (cards), pick a request for today.
+3. Tap **I can help**. A chat with the person who asked opens.
+4. Send a message. The request is matched and the chat is saved.
 
 ## Screens
 
-| Screen | File | Main action |
-|---|---|---|
-| Welcome | `src/app/welcome.tsx` | Get started |
-| Create account | `src/app/sign-up.tsx` | Create account |
-| Sign in | `src/app/sign-in.tsx` | Sign in |
-| Near You (map) | `src/app/(tabs)/near-you.tsx` | Tap a pin → I can help |
-| Requests | `src/app/(tabs)/requests.tsx` | Pass / I can help |
-| Ask for a hand | `src/app/(tabs)/ask.tsx` | Post request |
-| Messages | `src/app/(tabs)/messages.tsx` | Open a chat |
-| Me | `src/app/(tabs)/me.tsx` | Mark done / remove my requests, sign out |
-| Request details | `src/app/request/[id].tsx` | I can help, report, or manage my own |
-| Chat | `src/app/chat/[id].tsx` | Send, bring a buddy, report |
+One entry per screen, based on `docs/wireframes.jpg` (revised after the prototype test).
 
-## Technical requirement: input → process → store
+**Welcome**
 
-- **Input:** forms (sign up, sign in, ask, chat, buddy, report reason) and buttons (pass, I can help, mark done).
-- **Process:** every action in `src/lib/store.tsx` validates its input and builds the next state, e.g. `createRequest` checks the category, title length and time.
-- **Store and retrieve:** all data is saved on the phone in AsyncStorage as one JSON value (`src/lib/storage.ts`). It is loaded when the app opens and survives closing the app.
+- **User type:** new or signed-out neighbor
+- **Purpose:** explain the app in one look and start sign-up
+- **Elements:** park illustration, logo and name, tagline, three "How it works" steps, Get started button, Sign in link
+- **Main action:** Get started
+- **Leads to:** Create account (or Sign in)
 
-See `docs/system-diagram.md` for the diagram and a traced tap.
+**Create account**
+
+- **User type:** new neighbor
+- **Purpose:** make the one account used to ask and to help
+- **Elements:** first name, email, neighborhood, password, error message, Create account button, Sign in link
+- **Main action:** Create account
+- **Leads to:** Near You
+
+**Sign in**
+
+- **User type:** returning neighbor
+- **Purpose:** get back into an account on this phone
+- **Elements:** email, password, error message, Sign in button, Create account link
+- **Main action:** Sign in
+- **Leads to:** Near You
+
+**Near You (home)**
+
+- **User type:** any signed-in neighbor
+- **Purpose:** see who nearby needs a hand, by general area
+- **Elements:** illustrated neighborhood map, heart pins (teal for my own), "you are here" dot, preview card with name, title, time and area, Details and I can help buttons, tab bar
+- **Main action:** I can help
+- **Leads to:** Chat (or Request details)
+
+**Requests**
+
+- **User type:** helper
+- **Purpose:** go through open requests one card at a time
+- **Elements:** request card (category sticker, name, title, details, time, area), Pass, Show on map, I can help, empty state
+- **Main action:** I can help
+- **Leads to:** Chat
+
+**Ask for a hand**
+
+- **User type:** asker
+- **Purpose:** post a request
+- **Elements:** category chips with stickers, what you need, details, when, general area, privacy note, error message, Post request button
+- **Main action:** Post request
+- **Leads to:** Request details
+
+**Request details**
+
+- **User type:** both
+- **Purpose:** see the full request and act on it
+- **Elements:** request card; for a helper: I can help and Report; for the owner: Mark done and Remove
+- **Main action:** I can help (helper) or Mark done (owner)
+- **Leads to:** Chat, or back
+
+**Messages**
+
+- **User type:** both
+- **Purpose:** list every chat about a request
+- **Elements:** one row per chat (name, my role, request title, last message), empty state, safety tip
+- **Main action:** open a chat
+- **Leads to:** Chat
+
+**Chat**
+
+- **User type:** both
+- **Purpose:** plan the meet-up safely
+- **Elements:** request summary, messages, text box and Send, Bring a buddy panel, Report panel
+- **Main action:** Send
+- **Leads to:** stays on Chat
+
+**Me (profile)**
+
+- **User type:** both
+- **Purpose:** see my requests and the help I've given, and manage my account
+- **Elements:** brownstone banner, avatar, name and neighborhood, counts (helped, asked, chats), my requests with status, Sign out, Reset app
+- **Main action:** Mark one of my requests done
+- **Leads to:** Request details, or Welcome after signing out
+
+## Features
+
+**Must-have (MVP):**
+
+- Account creation, sign in and sign out
+- Create a request for help
+- Browse requests (map and cards) and accept one with I can help
+- Messaging between the asker and the helper
+- Buddy system (name a trusted person for the meet-up) and reporting (a reason, which also blocks that person)
+
+**Nice to have, but not MVP:**
+
+- Swipe gestures and animations on the request cards (the Pass and heart buttons do the same job now)
+- User ratings and achievements
+- Notifications
+
+**Out of scope:**
+
+- Payments or financial transactions
+- Large-scale volunteering events
+- AI recommendations
+- Advanced social features
 
 ## Data
 
-| Record | Key fields |
-|---|---|
-| User | id, name, email, neighborhood, passwordHash, isDemo |
-| HelpRequest | id, ownerId, title, details, category, when, area, mapX/mapY, status (open → matched → done), helperId |
-| Thread | id, requestId, askerId, helperId, messages[], buddies{userId: name} |
-| Report | reporterId, reportedUserId, requestId, reason |
-| passed / blocked | per-user lists of skipped request ids and blocked user ids |
+What the app stores. Everything is saved on the phone in AsyncStorage. Full field list in `DATABASE-SCHEMA.md`.
 
-## Empty and error states
+- **User:** first name, email, neighborhood, password hash (never the password), created date, demo or not
+- **Request:** who asked, title, details, category, when (now, today, this week), general area, map position, status (open, matched, done), helper
+- **Chat (thread):** which request, the asker, the helper, messages, each person's buddy
+- **Message:** who sent it, text, time
+- **Report:** who reported, who was reported, which request, reason, time
+- **Passed and blocked lists:** for each user, the requests they skipped and the people they blocked
 
-| Situation | What the user sees |
-|---|---|
-| Saved data can't be read | Full-screen "We couldn't open your data" with **Try again** |
-| Saving fails | Red banner: "Couldn't save on this phone…"; nothing changes |
-| Sign up: missing name, bad email, missing neighborhood, short password, email already used | A specific message under the form |
-| Sign in: wrong email or password | One message that doesn't reveal which emails exist |
-| Ask: no category, title too short or long, no time | A specific message under the form |
-| Chat: empty message, buddy without a name, report without a reason | A specific message |
-| No requests left to browse | Buddy empty state with **Show them again** and **Ask for a hand** |
-| No messages yet | Buddy empty state with **Find someone to help** |
-| No requests of my own | "You haven't asked for anything yet" + **Ask for a hand** |
-| Request or chat was removed | "This request is gone" / "This chat is gone" |
-| Someone else already helping | "Someone else is already helping with this one." |
-| Reported person | Their requests and chats disappear; an open chat shows "This chat is closed." |
+## Technical requirements
 
-## Safety and privacy
+- From the Project 2 brief for native apps: an Expo app that runs in Expo Go on a phone, with one flow that takes input, processes it, and saves and retrieves data on the phone.
+- Data storage: AsyncStorage (`@react-native-async-storage/async-storage`), one person's data on one phone. No external services or online database.
+- Only libraries that Expo Go already includes.
 
-- Requests show a **general area** only. The form warns against entering an exact address.
-- Neighbors see first name and neighborhood, never email.
-- Passwords are stored as a SHA-256 hash, never as plain text.
-- **Bring a buddy** records a trusted person for each meet-up. **Report** records a reason and blocks the person for the reporter.
+## Success criteria
 
-## Limits (be ready to explain these)
+- A person outside the team completes the core flow without help
+- Asking for help takes under a minute
+- Data is still there after closing and reopening the app in Expo Go
+- Testers say the safety tools (general area only, bring a buddy, report) make them more comfortable meeting someone
 
-- **Accounts and data live on one phone.** There is no server, so two people on different phones can't see each other yet. To test the two-sided flow, make two accounts on the same phone (sign out, sign up as the second person).
-- **Demo neighbors.** Five seeded neighbors (`src/lib/seed.ts`) fill the map for testing and reply once to your first message. Nobody can sign in as them.
-- **The map is an illustration**, not GPS. Pins are placed in the general area on a drawn neighborhood.
-- **Reports aren't reviewed by anyone** yet. They are stored and block the person for you.
-- A real launch would need a backend (e.g. Supabase) for shared accounts, real-time chat, moderation and location.
+## Milestones
 
-## What success looks like in testing
+**Milestone 1: Home screen**
 
-- A participant outside the team can finish the core flow without help.
-- Asking for help takes under a minute.
-- Participants say the safety tools (area only, buddy, report) make them more comfortable meeting a stranger.
+- **What gets built:** Near You map with request pins from sample data, the preview card, and the tab bar
+- **Done when:** the app opens in Expo Go to a map of the neighborhood with tappable pins
+
+**Milestone 2: Welcome and accounts**
+
+- **What gets built:** Welcome, Create account, Sign in, Sign out
+- **Done when:** a new person can create an account, sign out and sign back in
+
+**Milestone 3: Ask for a hand**
+
+- **What gets built:** Ask form with validation, Request details
+- **Done when:** a posted request appears on the map and in Requests
+
+**Milestone 4: Browse and accept**
+
+- **What gets built:** Requests card stack with Pass and I can help
+- **Done when:** tapping I can help matches the request and opens a chat
+
+**Milestone 5: Messaging**
+
+- **What gets built:** Messages list and Chat
+- **Done when:** the asker and helper can send messages that stay after a restart
+
+**Milestone 6: Safety**
+
+- **What gets built:** Bring a buddy and Report (with block) in Chat and Request details
+- **Done when:** a reported person's requests and chats disappear for the person who reported them
+
+**Milestone 7: Saved data**
+
+- **What gets built:** every screen reads from and writes to AsyncStorage instead of sample data; Me screen with Mark done and Reset app
+- **Done when:** after closing and reopening the app, accounts, requests and chats are all still there
+
+## Assumptions and risks
+
+- **Riskiest assumption:** from `docs/mvp.md`: basic safety features make people comfortable meeting a stranger from the app.
+- People are willing to help strangers with small tasks.
+- People feel comfortable asking for help.
+- A simple card system (pass / I can help) encourages people to take part.
+- Helping others improves people's sense of connection and purpose.
+- Risk: data lives on one phone, so two people on different phones can't see each other's requests. To test the two-sided flow, make two accounts on the same phone. A shared online database (such as Supabase) would be the next step, after talking to the instructor.
+- Risk: the map is an illustration, not GPS. Pins show a general area, never an address.
+- Risk: reports are stored and block the person, but nobody reviews them yet.
+
+## Open questions
+
+- Problem statement, HMW and research findings: to be filled in from `docs/synthesis.md` after the interviews are written up.
+- Should demo neighbors stay in the build used for usability testing, or should testers start with an empty map?
+- What should happen to a matched request if the helper never shows up?
