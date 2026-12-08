@@ -1,6 +1,6 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 
-import { createInitialData } from './seed';
+import { createInitialData } from './sample-data';
 import type { AppData } from './types';
 
 /**

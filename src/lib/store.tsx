@@ -1,7 +1,7 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 
 import { hashPassword, isValidEmail, newId } from './auth';
-import { demoReplies } from './seed';
+import { demoReplies } from './sample-data';
 import { loadData, resetData, saveData } from './storage';
 import type { AppData, Category, HelpRequest, Thread, User, When } from './types';
 

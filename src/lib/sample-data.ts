@@ -1,10 +1,12 @@
 import type { AppData, HelpRequest, User } from './types';
 
 /**
- * Demo neighbors and their requests, added the first time the app opens so
- * the map and Requests tab aren't empty during testing.
- * They are clearly marked isDemo and nobody can sign in as them.
- * Real requests come from accounts created on the phone (see docs/PRD.md).
+ * Sample data: demo neighbors and their requests. They are SAVED to AsyncStorage
+ * the first time the app opens (see storage.ts), so the map and Requests tab
+ * aren't empty during testing. After that, every screen reads the saved copy.
+ * Demo neighbors are marked isDemo and nobody can sign in as them.
+ * Names are made up. They are not research participants.
+ * Field meanings: DATABASE-SCHEMA.md.
  */
 
 const hour = 60 * 60 * 1000;
@@ -24,6 +26,8 @@ function demoRequests(now: number): HelpRequest[] {
     { id: 'req-demo-3', ownerId: 'demo-sam', title: 'Move a couch to the curb', details: 'One more pair of hands to carry an old couch down two flights for bulk pickup.', category: 'Moving', when: 'This week', area: 'Near Classon Ave', mapX: 0.76, mapY: 0.6, status: 'open', createdAt: now - 3 * hour },
     { id: 'req-demo-4', ownerId: 'demo-ana', title: 'Walk my dog this week', details: 'Working late Wednesday and Thursday. My dog is friendly and walks slowly.', category: 'Pets', when: 'This week', area: 'Near Fort Greene Park', mapX: 0.14, mapY: 0.62, status: 'open', createdAt: now - 5 * hour },
     { id: 'req-demo-5', ownerId: 'demo-lou', title: 'Pick up a prescription', details: 'It is ready at the pharmacy on the corner. I can pay you back right away.', category: 'Errands', when: 'Today', area: 'Near Fulton St', mapX: 0.45, mapY: 0.46, status: 'open', createdAt: now - 2 * hour },
+    // A finished request, so there is one "done" record next to the open ones. It isn't shown on the map.
+    { id: 'req-demo-6', ownerId: 'demo-dev', title: 'Return my library books', details: 'Three books due back at the Macon branch.', category: 'Errands', when: 'This week', area: 'Near Lewis Ave', mapX: 0.3, mapY: 0.75, status: 'done', helperId: 'demo-ana', createdAt: now - 48 * hour },
   ];
 }
 
