@@ -10,6 +10,7 @@ import { SafeAreaProvider } from 'react-native-safe-area-context';
 
 import { Body, Button, ErrorBanner, Title } from '@/components/ui';
 import { Colors } from '@/constants/theme';
+import { fitToKeyboard } from '@/lib/fit-to-keyboard';
 import { AppProvider, useApp } from '@/lib/store';
 
 SplashScreen.preventAutoHideAsync();
@@ -29,6 +30,9 @@ export default function RootLayout() {
     // If a font fails we still open the app with the system font rather than hang.
     if (fontsLoaded || fontError) SplashScreen.hideAsync();
   }, [fontsLoaded, fontError]);
+
+  // On the web link, keep the chat box above the phone's keyboard.
+  useEffect(() => fitToKeyboard(), []);
 
   if (!fontsLoaded && !fontError) return null;
 

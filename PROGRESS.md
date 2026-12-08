@@ -4,6 +4,19 @@ Running log of code and design changes, newest first. The AI agent adds an entry
 
 ---
 
+## 2026-12-08 — Fixes from Gabriel's first test of the live app
+
+**What changed**
+- **Map:** about half the pins sat under the request card at the bottom, so they couldn't be seen or tapped. Pins are now placed only in the visible strip between the header and the card, measured with `onLayout` (`src/app/(tabs)/near-you.tsx`).
+- **Hearts on the pins were sideways:** each pin is a teardrop turned 45°, and the heart inside was turned another 45° the same way. It now turns back −45°, so it sits upright.
+- **Text box hidden by the keyboard:**
+  - In Expo Go, `KeyboardAvoidingView` now lifts the screen on Android as well as iPhone (`behavior="padding"` in `Screen` and Chat).
+  - On the web link, `src/lib/fit-to-keyboard.ts` keeps the app as tall as the visible part of the screen when the phone keyboard opens. It's called from `src/app/_layout.tsx`.
+
+**How it was checked:** typecheck and lint pass. A Playwright check of the web build with fake Supabase data shows all 6 pins above the card, with upright hearts, and tapping each pin shows it in the card. Gabriel to confirm the keyboard on his phone.
+
+---
+
 ## 2026-12-08 — Live on Vercel, Supabase project set up
 
 **What changed**

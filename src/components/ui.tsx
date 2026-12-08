@@ -5,7 +5,6 @@ import {
   Image,
   type ImageSourcePropType,
   KeyboardAvoidingView,
-  Platform,
   Pressable,
   ScrollView,
   StyleSheet,
@@ -32,7 +31,7 @@ export function Screen({ children, scroll = true, padded = true, style }: { chil
   const inner = [padded && styles.padded, style];
   return (
     <SafeAreaView style={styles.screen} edges={['top', 'left', 'right']}>
-      <KeyboardAvoidingView style={{ flex: 1 }} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
+      <KeyboardAvoidingView style={{ flex: 1 }} behavior="padding">
         {scroll ? (
           <ScrollView contentContainerStyle={[{ flexGrow: 1, gap: 16 }, ...inner]} keyboardShouldPersistTaps="handled">
             {children}

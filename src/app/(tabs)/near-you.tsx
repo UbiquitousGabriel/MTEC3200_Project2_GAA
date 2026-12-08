@@ -15,6 +15,9 @@ import type { HelpRequest } from '@/lib/types';
 export default function NearYou() {
   const { data, currentUser, getUser, offerHelp } = useApp();
   const [size, setSize] = useState({ w: 0, h: 0 });
+  // Space taken by the header (top) and the request card (bottom), so pins only go where you can see and tap them.
+  const [headerBottom, setHeaderBottom] = useState(90);
+  const [sheetTop, setSheetTop] = useState(0);
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
@@ -23,6 +26,17 @@ export default function NearYou() {
   const selected: HelpRequest | undefined = pins.find((p) => p.id === selectedId) ?? pins[0];
   if (!data || !currentUser) return null;
   const helpCount = pins.filter((p) => p.ownerId !== currentUser.id).length;
+
+  // The visible strip of map between the header and the card.
+  const top = headerBottom + 40;
+  const bottom = (sheetTop || size.h * 0.62) - 12;
+  const usable = Math.max(bottom - top, 80);
+  /** Where a pin's point goes on screen. mapX/mapY are 0–1, so they're stretched to fit the visible strip. */
+  const spot = (mapX: number, mapY: number) => ({
+    x: 30 + Math.min(Math.max(mapX, 0), 1) * Math.max(size.w - 60, 0),
+    y: top + Math.min(Math.max((mapY - 0.2) / 0.6, 0), 1) * usable,
+  });
+  const you = spot(0.5, 0.5);
 
   async function help(request: HelpRequest) {
     setBusy(true);
@@ -47,7 +61,7 @@ export default function NearYou() {
       </View>
 
       {/* You are here (center of your neighborhood). */}
-      <View accessibilityLabel="You are here" style={[styles.you, { left: size.w * 0.5 - 23, top: size.h * 0.5 - 23 }]}>
+      <View accessibilityLabel="You are here" style={[styles.you, { left: you.x - 23, top: you.y - 23 }]}>
         <View style={styles.youDot} />
       </View>
 
@@ -55,6 +69,7 @@ export default function NearYou() {
         const on = selected?.id === p.id;
         const mine = p.ownerId === currentUser.id;
         const w = on ? 50 : 38;
+        const at = spot(p.mapX, p.mapY);
         return (
           <Pressable
             key={p.id}
@@ -62,10 +77,10 @@ export default function NearYou() {
             accessibilityLabel={`${p.title}, ${p.when}${mine ? ', your request' : ''}${on ? ', selected' : ''}`}
             onPress={() => setSelectedId(p.id)}
             hitSlop={8}
-            style={{ position: 'absolute', left: p.mapX * size.w - w / 2, top: p.mapY * size.h - w * 1.2, zIndex: on ? 3 : 2, alignItems: 'center' }}>
+            style={{ position: 'absolute', left: at.x - w / 2, top: at.y - w * 1.2, zIndex: on ? 3 : 2, alignItems: 'center' }}>
             {on ? <View style={styles.pulse} /> : null}
             <View style={[styles.pin, { width: w, height: w, backgroundColor: mine ? Colors.teal : '#F26430' }]}>
-              <View style={{ transform: [{ rotate: '45deg' }] }}>
+              <View style={{ transform: [{ rotate: '-45deg' }] }}>
                 <Ionicons name="heart" size={w * 0.45} color={Colors.white} />
               </View>
             </View>
@@ -73,7 +88,7 @@ export default function NearYou() {
         );
       })}
 
-      <SafeAreaView edges={['top']} style={{ position: 'absolute', left: 14, right: 14, top: 0 }}>
+      <SafeAreaView edges={['top']} style={{ position: 'absolute', left: 14, right: 14, top: 0 }} onLayout={(e) => setHeaderBottom(e.nativeEvent.layout.y + e.nativeEvent.layout.height)}>
         <View style={[styles.header, { marginTop: 8 }]}>
           <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6 }}>
             <Image source={images.logo} style={{ width: 28, height: 34 }} resizeMode="contain" accessibilityIgnoresInvertColors />
@@ -83,7 +98,7 @@ export default function NearYou() {
         </View>
       </SafeAreaView>
 
-      <View style={styles.sheetWrap}>
+      <View style={styles.sheetWrap} onLayout={(e) => setSheetTop(e.nativeEvent.layout.y)}>
         {selected ? (
           <Card raised style={{ gap: 10 }}>
             <LabelPill>{helpCount === 1 ? '1 neighbor needs a hand' : `${helpCount} neighbors need a hand`}</LabelPill>
