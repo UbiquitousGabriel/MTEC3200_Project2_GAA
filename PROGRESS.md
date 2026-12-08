@@ -4,6 +4,25 @@ Running log of code and design changes, newest first. The AI agent adds an entry
 
 ---
 
+## 2026-12-08 — Shared data with Supabase, web version for Vercel
+
+**What changed**
+- **Accounts and data moved to Supabase**, so two people on different phones can ask and help each other.
+  - `supabase/schema.sql`: tables (profiles, requests, threads, messages, buddies, reports, passes, blocks), row level security on every table, a trigger that makes a profile on sign-up, and `offer_help()` / `demo_reply()` database functions.
+  - `supabase/seed.sql`: the demo neighbors and their requests (re-run it to reset them).
+  - `src/lib/supabase.ts` (connection, URL and key from `.env.local`), `src/lib/database.ts` (reads the tables), and `src/lib/store.tsx` rewritten so each action saves to Supabase and then reloads; it also reloads every 5 seconds while signed in.
+  - Sign up and sign in use Supabase Auth. Removed the on-phone password hashing (`auth.ts`, `expo-crypto`), `storage.ts` and `sample-data.ts`.
+  - Removed **Reset app** from Me: it erased one phone's data, which no longer makes sense with a shared database.
+- **New dependencies:** `@supabase/supabase-js` and `react-native-url-polyfill`. Both are plain JavaScript and work in Expo Go.
+- **Web:** `vercel.json` builds the web version (`npx expo export --platform web`) so the app opens from a link.
+- Docs updated: `DATABASE-SCHEMA.md`, `PRD.md` (Data, Technical requirements, Milestone 8, risks), `AGENTS.md`, `README.md`, `docs/code-trace.md` (new line numbers), system diagram, `docs/platform-decision.md`. Added `.env.example`.
+
+**Note:** the Class 13 slides say to talk to the instructor before using Supabase in a native app. Gabriel to confirm with Prof. Dora.
+
+**How it was checked:** typecheck and lint pass; web and Android exports build. Tested against the live Supabase project once it was set up (see the next entry).
+
+---
+
 ## 2026-12-08 — New brand art, context files to the class templates, database schema, code trace
 
 **What changed**

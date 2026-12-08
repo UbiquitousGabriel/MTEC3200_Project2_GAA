@@ -6,7 +6,7 @@ import { Body, Button, ErrorBanner, Field, IconButton, Screen, Title, images } f
 import { Colors, Fonts } from '@/constants/theme';
 import { useApp } from '@/lib/store';
 
-/** Create an account (saved on this phone). Input → validate → save → go to the map. */
+/** Create an account (Supabase Auth). Input → validate → save → go to the map. */
 export default function SignUp() {
   const { signUp } = useApp();
   const [name, setName] = useState('');
@@ -39,7 +39,7 @@ export default function SignUp() {
       <Field label="Email" value={email} onChangeText={setEmail} placeholder="you@example.com" keyboardType="email-address" autoCapitalize="none" autoComplete="email" textContentType="emailAddress" />
       <Field label="Neighborhood" value={neighborhood} onChangeText={setNeighborhood} placeholder="e.g. Bed-Stuy" />
       <Field label="Password (6+ characters)" value={password} onChangeText={setPassword} placeholder="••••••••" secureTextEntry autoComplete="new-password" textContentType="newPassword" onSubmitEditing={submit} />
-      <Body muted size={13}>Your account is saved on this phone only. Neighbors see your first name and neighborhood, never your email.</Body>
+      <Body muted size={13}>Neighbors see your first name and neighborhood, never your email.</Body>
       {error ? <ErrorBanner message={error} /> : null}
       <Button label="Create account" onPress={submit} loading={saving} />
       <Pressable accessibilityRole="link" onPress={() => router.replace('/sign-in')} style={{ alignSelf: 'center', padding: 8 }}>

@@ -1,5 +1,5 @@
 flowchart TB
-  subgraph Phone["Phone running Expo Go"]
+  subgraph Device["Phone in Expo Go, or any browser (Vercel link)"]
     direction TB
     subgraph Screens["Screens — src/app (Expo Router: every file is a screen)"]
       direction LR
@@ -8,16 +8,25 @@ flowchart TB
       D["Details<br/>request/[id].tsx · details, report<br/>chat/[id].tsx · messages,<br/>bring a buddy, report"]
     end
     UI["src/components + src/constants<br/>ui.tsx · TabBar.tsx · RequestCard.tsx<br/>theme.ts (brand tokens)"]
-    ST["src/lib/store.tsx — AppProvider + useApp()<br/>1. validate the input<br/>2. build the next AppData<br/>3. commit(): save first, then update state"]
-    AU["src/lib/auth.ts<br/>SHA-256 password hash<br/>(expo-crypto)"]
-    SG["src/lib/storage.ts<br/>loadData · saveData · resetData"]
-    SD["src/lib/sample-data.ts<br/>5 demo neighbors + requests<br/>one auto-reply each"]
-    AS[("AsyncStorage on the phone<br/>key heretohelp:data:v1<br/>one JSON value: users, requests,<br/>threads, reports, passed, blocked")]
+    ST["src/lib/store.tsx — AppProvider + useApp()<br/>1. check the input<br/>2. save(): send the change to Supabase<br/>3. reload, so every screen updates<br/>(also reloads every 5 s while signed in)"]
+    DB["src/lib/database.ts<br/>fetchAll(): read the tables,<br/>turn rows into types.ts shapes"]
+    SB["src/lib/supabase.ts<br/>the connection (URL + key from .env.local)"]
+    AS[("AsyncStorage / localStorage<br/>keeps you signed in")]
+  end
+  subgraph Cloud["Supabase (online)"]
+    direction TB
+    AUTH["Supabase Auth<br/>sign up · sign in · sessions"]
+    PG[("Postgres tables<br/>profiles · requests · threads · messages<br/>buddies · reports · passes · blocks<br/>row level security on every table")]
+    FN["Database functions<br/>offer_help() · demo_reply()<br/>handle_new_user() trigger"]
   end
   Screens -- "tap → action: signUp · signIn · createRequest · passRequest<br/>offerHelp · sendMessage · setBuddy · reportUser · markDone" --> ST
   ST -- "new data → screens re-render<br/>(or an error message to show)" --> Screens
   Screens -.- UI
-  ST --> AU
-  ST -- "commit()" --> SG
-  SG <-- "getItem / setItem" --> AS
-  SG -- "first launch only" --> SD
+  ST --> DB
+  ST --> SB
+  DB --> SB
+  SB <--> AS
+  SB <-- "HTTPS" --> AUTH
+  SB <-- "insert · update · delete · select · rpc" --> PG
+  PG --- FN
+  AUTH -- "new account" --> FN

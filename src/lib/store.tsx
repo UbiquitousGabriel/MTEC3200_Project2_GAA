@@ -1,8 +1,9 @@
+import type { Session } from '@supabase/supabase-js';
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 
-import { hashPassword, isValidEmail, newId } from './auth';
-import { demoReplies } from './sample-data';
-import { loadData, resetData, saveData } from './storage';
+import { isValidEmail } from './auth';
+import { emptyData, fetchAll } from './database';
+import { isConfigured, supabase } from './supabase';
 import type { AppData, Category, HelpRequest, Thread, User, When } from './types';
 
 /**
@@ -10,10 +11,11 @@ import type { AppData, Category, HelpRequest, Thread, User, When } from './types
  *
  * Flow for every change (input → process → store):
  *   1. a screen calls an action, e.g. createRequest(form)
- *   2. the action validates the input and builds the next AppData
- *   3. commit() saves it to AsyncStorage, then updates React state
- *   4. every screen reading useApp() re-renders with the new data
- * If saving fails, nothing changes on screen and the action returns an error.
+ *   2. the action checks the input and returns a plain-language error if something is wrong
+ *   3. it saves the change to Supabase (the online database)
+ *   4. it reloads from Supabase, so every screen reading useApp() shows the new data
+ * While someone is signed in, the app also reloads every few seconds, so new requests
+ * and messages from other people show up without restarting.
  */
 
 export type Result<T = undefined> = { ok: true; value: T } | { ok: false; error: string };
@@ -44,7 +46,6 @@ type AppContextValue = {
   reportUser: (reportedUserId: string, reason: string, requestId?: string) => Promise<Result>;
   markDone: (requestId: string) => Promise<Result>;
   deleteRequest: (requestId: string) => Promise<Result>;
-  resetApp: () => Promise<Result>;
 };
 
 const AppContext = createContext<AppContextValue | null>(null);
@@ -54,63 +55,104 @@ function userOf(d: AppData | null): User | null {
   return d?.users.find((u) => u.id === d.currentUserId) ?? null;
 }
 
-const SAVE_ERROR = "Couldn't save on this phone. Check your storage and try again.";
+const NETWORK_ERROR = 'Couldn’t reach HereToHelp. Check your internet and try again.';
+const NOT_CONFIGURED = 'This copy of the app isn’t connected to the database yet. Add .env.local (see README.md).';
+/** How often to check for new requests and messages while signed in. */
+const REFRESH_MS = 5000;
+
+/** Turns Supabase's error text into something a neighbor can act on. */
+function friendly(message: string): string {
+  if (/invalid login credentials/i.test(message)) return 'That email and password don’t match an account.';
+  if (/already registered|already exists/i.test(message)) return 'There’s already an account with that email. Try signing in.';
+  if (/failed to fetch|network/i.test(message)) return NETWORK_ERROR;
+  if (/violates|invalid input/i.test(message)) return 'Something in the form isn’t allowed. Check it and try again.';
+  return message;
+}
 
 export function AppProvider({ children }: { children: ReactNode }) {
   const [data, setData] = useState<AppData | null>(null);
   const [status, setStatus] = useState<Status>('loading');
   const [loadError, setLoadError] = useState<string | null>(null);
-  // Always points at the newest data, so delayed work (demo replies) never uses stale state.
+  // Always point at the newest data and session, so delayed work (demo replies, refresh) never uses stale state.
   const dataRef = useRef<AppData | null>(null);
+  const sessionRef = useRef<Session | null>(null);
 
-  /** Reads saved data from the phone. State only changes once the read finishes. */
-  const readSaved = useCallback(() => {
+  /** Loads everything for this session (or nothing, when signed out) and shows it. */
+  const loadFor = useCallback(async (session: Session | null) => {
+    sessionRef.current = session;
+    const next = session ? await fetchAll(session.user.id, session.user.email ?? '') : emptyData;
+    dataRef.current = next;
+    setData(next);
+  }, []);
+
+  /** Reload in the background. If it fails, keep showing what we had. */
+  const refresh = useCallback(async () => {
+    try {
+      await loadFor(sessionRef.current);
+    } catch {
+      // The next refresh, or the next action, will try again.
+    }
+  }, [loadFor]);
+
+  /** When the app opens: find out if someone is still signed in, then load their data. */
+  const start = useCallback(() => {
     let cancelled = false;
-    loadData().then(
-      (loaded) => {
-        if (cancelled) return;
-        dataRef.current = loaded;
-        setData(loaded);
-        setStatus('ready');
+    const run = async () => {
+      if (!isConfigured) throw new Error(NOT_CONFIGURED);
+      const { data: auth, error } = await supabase.auth.getSession();
+      if (error) throw error;
+      await loadFor(auth.session);
+    };
+    run().then(
+      () => {
+        if (!cancelled) setStatus('ready');
       },
       (e: unknown) => {
         if (cancelled) return;
-        setLoadError(e instanceof Error ? e.message : String(e));
+        const message = e instanceof Error ? e.message : String(e);
+        setLoadError(message === NOT_CONFIGURED ? message : friendly(message));
         setStatus('error');
       },
     );
     return () => {
       cancelled = true;
     };
-  }, []);
+  }, [loadFor]);
 
-  // Load once when the app opens.
-  useEffect(() => readSaved(), [readSaved]);
+  useEffect(() => start(), [start]);
 
   /** "Try again" on the error screen. */
-  const load = useCallback(() => {
+  const retryLoad = useCallback(() => {
     setStatus('loading');
-    readSaved();
-  }, [readSaved]);
+    start();
+  }, [start]);
 
-  /** Save first, then show. If the save fails, the screen keeps the old data. */
-  const commit = useCallback(async (update: (d: AppData) => AppData): Promise<Result> => {
-    const current = dataRef.current;
-    if (!current) return fail('The app is still loading. Try again in a moment.');
-    const next = update(current);
-    try {
-      await saveData(next);
-    } catch {
-      return fail(SAVE_ERROR);
-    }
-    dataRef.current = next;
-    setData(next);
-    return ok(undefined);
-  }, []);
+  // While signed in, check for new requests and messages every few seconds.
+  const signedInId = data?.currentUserId ?? null;
+  useEffect(() => {
+    if (status !== 'ready' || !signedInId) return;
+    const timer = setInterval(refresh, REFRESH_MS);
+    return () => clearInterval(timer);
+  }, [status, signedInId, refresh]);
+
+  /** Runs one change on Supabase, then reloads so every screen shows it. */
+  const save = useCallback(
+    async (change: () => PromiseLike<{ error: { message: string } | null }>): Promise<Result> => {
+      try {
+        const { error } = await change();
+        if (error) return fail(friendly(error.message));
+      } catch {
+        return fail(NETWORK_ERROR);
+      }
+      await refresh();
+      return ok(undefined);
+    },
+    [refresh],
+  );
 
   const getUser = useCallback((id: string) => dataRef.current?.users.find((u) => u.id === id), []);
 
-  // ---------- Accounts ----------
+  // ---------- Accounts (Supabase Auth) ----------
 
   const signUp = useCallback(async (form: SignUpForm): Promise<Result> => {
     const name = form.name.trim();
@@ -120,32 +162,41 @@ export function AppProvider({ children }: { children: ReactNode }) {
     if (!isValidEmail(email)) return fail('That email doesn’t look right. Check for typos.');
     if (!neighborhood) return fail('Add your neighborhood so we can show requests near you.');
     if (form.password.length < 6) return fail('Use a password with at least 6 characters.');
-    if (dataRef.current?.users.some((u) => u.email === email)) {
-      return fail('There’s already an account with that email on this phone. Try signing in.');
+    try {
+      // Name and neighborhood ride along; a database trigger copies them into the profiles table.
+      const { data: res, error } = await supabase.auth.signUp({ email, password: form.password, options: { data: { name, neighborhood } } });
+      if (error) return fail(friendly(error.message));
+      if (!res.session) return fail('Almost there! Check your email to confirm your account, then sign in.');
+      await loadFor(res.session);
+      return ok(undefined);
+    } catch {
+      return fail(NETWORK_ERROR);
     }
-    const user: User = {
-      id: newId('user'),
-      name,
-      email,
-      neighborhood,
-      passwordHash: await hashPassword(email, form.password),
-      createdAt: Date.now(),
-    };
-    return commit((d) => ({ ...d, users: [...d.users, user], currentUserId: user.id }));
-  }, [commit]);
+  }, [loadFor]);
 
   const signIn = useCallback(async (emailInput: string, password: string): Promise<Result> => {
     const email = emailInput.trim().toLowerCase();
     if (!email || !password) return fail('Enter your email and password.');
-    const user = dataRef.current?.users.find((u) => u.email === email && !u.isDemo);
-    // Same message for "no account" and "wrong password", so it doesn't reveal which emails exist.
-    if (!user || user.passwordHash !== (await hashPassword(email, password))) {
-      return fail('That email and password don’t match an account on this phone.');
+    try {
+      const { data: res, error } = await supabase.auth.signInWithPassword({ email, password });
+      // Same message for "no account" and "wrong password", so it doesn't reveal which emails exist.
+      if (error) return fail(friendly(error.message));
+      await loadFor(res.session);
+      return ok(undefined);
+    } catch {
+      return fail(NETWORK_ERROR);
     }
-    return commit((d) => ({ ...d, currentUserId: user.id }));
-  }, [commit]);
+  }, [loadFor]);
 
-  const signOut = useCallback(() => commit((d) => ({ ...d, currentUserId: null })), [commit]);
+  const signOut = useCallback(async (): Promise<Result> => {
+    try {
+      await supabase.auth.signOut();
+    } catch {
+      // Even offline, forget the session on this device.
+    }
+    await loadFor(null);
+    return ok(undefined);
+  }, [loadFor]);
 
   // ---------- Requests ----------
 
@@ -157,65 +208,56 @@ export function AppProvider({ children }: { children: ReactNode }) {
     if (title.length < 5) return fail('Describe what you need in a few more words.');
     if (title.length > 80) return fail('Keep the title under 80 characters. Put the rest in details.');
     if (!form.when) return fail('Pick when you need help.');
-    const request: HelpRequest = {
-      id: newId('req'),
-      ownerId: user.id,
-      title,
-      details: form.details.trim(),
-      category: form.category,
-      when: form.when,
-      area: form.area.trim() || user.neighborhood,
-      // A spot on the illustrated map, kept away from the edges.
-      mapX: 0.15 + Math.random() * 0.7,
-      mapY: 0.25 + Math.random() * 0.45,
-      status: 'open',
-      createdAt: Date.now(),
-    };
-    const saved = await commit((d) => ({ ...d, requests: [request, ...d.requests] }));
-    return saved.ok ? ok(request.id) : fail(saved.error);
-  }, [commit]);
+    let newId = '';
+    const saved = await save(async () => {
+      const res = await supabase
+        .from('requests')
+        .insert({
+          owner_id: user.id,
+          title,
+          details: form.details.trim(),
+          category: form.category,
+          when_needed: form.when,
+          area: form.area.trim() || user.neighborhood,
+          // A spot on the illustrated map, kept away from the edges.
+          map_x: 0.15 + Math.random() * 0.7,
+          map_y: 0.25 + Math.random() * 0.45,
+        })
+        .select('id')
+        .single();
+      newId = res.data?.id ?? '';
+      return res;
+    });
+    return saved.ok ? ok(newId) : fail(saved.error);
+  }, [save]);
 
   const passRequest = useCallback(async (requestId: string): Promise<Result> => {
     const user = userOf(dataRef.current);
     if (!user) return fail('Sign in first.');
-    return commit((d) => ({
-      ...d,
-      passed: { ...d.passed, [user.id]: [...(d.passed[user.id] ?? []), requestId] },
-    }));
-  }, [commit]);
+    return save(() => supabase.from('passes').upsert({ user_id: user.id, request_id: requestId }, { ignoreDuplicates: true }));
+  }, [save]);
 
   const clearPassed = useCallback(async (): Promise<Result> => {
     const user = userOf(dataRef.current);
     if (!user) return fail('Sign in first.');
-    return commit((d) => ({ ...d, passed: { ...d.passed, [user.id]: [] } }));
-  }, [commit]);
+    return save(() => supabase.from('passes').delete().eq('user_id', user.id));
+  }, [save]);
 
-  /** "I can help": matches the helper to the request and opens a chat. Returns the chat id. */
+  /**
+   * "I can help": the database function offer_help() checks the request is still open,
+   * opens a chat and marks the request matched in one step. Returns the chat id.
+   */
   const offerHelp = useCallback(async (requestId: string): Promise<Result<string>> => {
     const user = userOf(dataRef.current);
-    const d = dataRef.current;
-    if (!user || !d) return fail('Sign in to offer help.');
-    const request = d.requests.find((r) => r.id === requestId);
-    if (!request) return fail('That request was removed.');
-    if (request.ownerId === user.id) return fail('This is your own request.');
-    const existing = d.threads.find((t) => t.requestId === requestId && t.helperId === user.id);
-    if (existing) return ok(existing.id);
-    if (request.status !== 'open') return fail('Someone else is already helping with this one.');
-    const thread: Thread = {
-      id: newId('chat'),
-      requestId,
-      askerId: request.ownerId,
-      helperId: user.id,
-      messages: [],
-      buddies: {},
-    };
-    const saved = await commit((cur) => ({
-      ...cur,
-      threads: [thread, ...cur.threads],
-      requests: cur.requests.map((r) => (r.id === requestId ? { ...r, status: 'matched', helperId: user.id } : r)),
-    }));
-    return saved.ok ? ok(thread.id) : fail(saved.error);
-  }, [commit]);
+    if (!user) return fail('Sign in to offer help.');
+    let chatId = '';
+    const saved = await save(async () => {
+      const res = await supabase.rpc('offer_help', { p_request_id: requestId });
+      chatId = (res.data as string | null) ?? '';
+      return res;
+    });
+    return saved.ok ? ok(chatId) : fail(saved.error);
+  }, [save]);
 
   // ---------- Messages, buddy, report ----------
 
@@ -227,57 +269,43 @@ export function AppProvider({ children }: { children: ReactNode }) {
     if (text.length > 1000) return fail('That message is too long. Keep it under 1,000 characters.');
     const thread = dataRef.current?.threads.find((t) => t.id === threadId);
     if (!thread) return fail('This chat was removed.');
-    const message = { id: newId('msg'), fromId: user.id, text, at: Date.now() };
-    const saved = await commit((d) => ({
-      ...d,
-      threads: d.threads.map((t) => (t.id === threadId ? { ...t, messages: [...t.messages, message] } : t)),
-    }));
+    const saved = await save(() => supabase.from('messages').insert({ thread_id: threadId, from_id: user.id, text }));
     if (!saved.ok) return saved;
 
     // Demo neighbors answer once, a moment later, so a test chat feels real.
     const otherId = thread.askerId === user.id ? thread.helperId : thread.askerId;
-    const reply = demoReplies[otherId];
-    const alreadyReplied = thread.messages.some((m) => m.fromId === otherId);
-    if (reply && !alreadyReplied) {
+    const other = getUser(otherId);
+    if (other?.isDemo && !thread.messages.some((m) => m.fromId === otherId)) {
       setTimeout(() => {
-        commit((d) => ({
-          ...d,
-          threads: d.threads.map((t) =>
-            t.id === threadId ? { ...t, messages: [...t.messages, { id: newId('msg'), fromId: otherId, text: reply, at: Date.now() }] } : t,
-          ),
-        }));
+        save(() => supabase.rpc('demo_reply', { p_thread_id: threadId }));
       }, 1500);
     }
     return saved;
-  }, [commit]);
+  }, [save, getUser]);
 
   const setBuddy = useCallback(async (threadId: string, buddyName: string): Promise<Result> => {
     const user = userOf(dataRef.current);
     if (!user) return fail('Sign in first.');
     const name = buddyName.trim();
-    return commit((d) => ({
-      ...d,
-      threads: d.threads.map((t) => {
-        if (t.id !== threadId) return t;
-        const buddies = { ...t.buddies };
-        if (name) buddies[user.id] = name;
-        else delete buddies[user.id];
-        return { ...t, buddies };
-      }),
-    }));
-  }, [commit]);
+    if (name.length > 60) return fail('Keep your buddy’s name under 60 characters.');
+    return save(() =>
+      name
+        ? supabase.from('buddies').upsert({ thread_id: threadId, user_id: user.id, name })
+        : supabase.from('buddies').delete().eq('thread_id', threadId).eq('user_id', user.id),
+    );
+  }, [save]);
 
   /** Reporting also blocks: their requests and chats disappear for you. */
   const reportUser = useCallback(async (reportedUserId: string, reason: string, requestId?: string): Promise<Result> => {
     const user = userOf(dataRef.current);
     if (!user) return fail('Sign in first.');
     if (!reason.trim()) return fail('Pick a reason so we can look into it.');
-    return commit((d) => ({
-      ...d,
-      reports: [...d.reports, { id: newId('report'), reporterId: user.id, reportedUserId, requestId, reason: reason.trim(), at: Date.now() }],
-      blocked: { ...d.blocked, [user.id]: Array.from(new Set([...(d.blocked[user.id] ?? []), reportedUserId])) },
-    }));
-  }, [commit]);
+    const reported = await save(() =>
+      supabase.from('reports').insert({ reporter_id: user.id, reported_user_id: reportedUserId, request_id: requestId ?? null, reason: reason.trim() }),
+    );
+    if (!reported.ok) return reported;
+    return save(() => supabase.from('blocks').upsert({ user_id: user.id, blocked_id: reportedUserId }, { ignoreDuplicates: true }));
+  }, [save]);
 
   // ---------- My requests ----------
 
@@ -286,42 +314,28 @@ export function AppProvider({ children }: { children: ReactNode }) {
     const request = dataRef.current?.requests.find((r) => r.id === requestId);
     if (!user || !request) return fail('That request was removed.');
     if (request.ownerId !== user.id && request.helperId !== user.id) return fail('Only the asker or helper can mark this done.');
-    return commit((d) => ({ ...d, requests: d.requests.map((r) => (r.id === requestId ? { ...r, status: 'done' } : r)) }));
-  }, [commit]);
+    return save(() => supabase.from('requests').update({ status: 'done' }).eq('id', requestId));
+  }, [save]);
 
   const deleteRequest = useCallback(async (requestId: string): Promise<Result> => {
     const user = userOf(dataRef.current);
     const request = dataRef.current?.requests.find((r) => r.id === requestId);
     if (!user || !request) return fail('That request was already removed.');
     if (request.ownerId !== user.id) return fail('You can only remove your own requests.');
-    return commit((d) => ({
-      ...d,
-      requests: d.requests.filter((r) => r.id !== requestId),
-      threads: d.threads.filter((t) => t.requestId !== requestId),
-    }));
-  }, [commit]);
+    // Its chats are removed too (on delete cascade in schema.sql).
+    return save(() => supabase.from('requests').delete().eq('id', requestId));
+  }, [save]);
 
-  const resetApp = useCallback(async (): Promise<Result> => {
-    try {
-      const fresh = await resetData();
-      dataRef.current = fresh;
-      setData(fresh);
-      return ok(undefined);
-    } catch {
-      return fail(SAVE_ERROR);
-    }
-  }, []);
-
-  const currentUser = data?.users.find((u) => u.id === data.currentUserId) ?? null;
+  const currentUser = userOf(data);
 
   const value = useMemo<AppContextValue>(
     () => ({
-      status, loadError, data, currentUser, retryLoad: load, getUser,
+      status, loadError, data, currentUser, retryLoad, getUser,
       signUp, signIn, signOut, createRequest, passRequest, clearPassed, offerHelp,
-      sendMessage, setBuddy, reportUser, markDone, deleteRequest, resetApp,
+      sendMessage, setBuddy, reportUser, markDone, deleteRequest,
     }),
-    [status, loadError, data, currentUser, load, getUser, signUp, signIn, signOut, createRequest, passRequest,
-      clearPassed, offerHelp, sendMessage, setBuddy, reportUser, markDone, deleteRequest, resetApp],
+    [status, loadError, data, currentUser, retryLoad, getUser, signUp, signIn, signOut, createRequest, passRequest,
+      clearPassed, offerHelp, sendMessage, setBuddy, reportUser, markDone, deleteRequest],
   );
 
   return <AppContext.Provider value={value}>{children}</AppContext.Provider>;

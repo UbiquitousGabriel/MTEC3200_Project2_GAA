@@ -82,7 +82,7 @@ One entry per screen, based on `docs/wireframes.jpg` (revised after the prototyp
 **Sign in**
 
 - **User type:** returning neighbor
-- **Purpose:** get back into an account on this phone
+- **Purpose:** get back into an existing account
 - **Elements:** email, password, error message, Sign in button, Create account link
 - **Main action:** Sign in
 - **Leads to:** Near You
@@ -139,7 +139,7 @@ One entry per screen, based on `docs/wireframes.jpg` (revised after the prototyp
 
 - **User type:** both
 - **Purpose:** see my requests and the help I've given, and manage my account
-- **Elements:** brownstone banner, avatar, name and neighborhood, counts (helped, asked, chats), my requests with status, Sign out, Reset app
+- **Elements:** brownstone banner, avatar, name and neighborhood, counts (helped, asked, chats), my requests with status, Sign out
 - **Main action:** Mark one of my requests done
 - **Leads to:** Request details, or Welcome after signing out
 
@@ -168,26 +168,29 @@ One entry per screen, based on `docs/wireframes.jpg` (revised after the prototyp
 
 ## Data
 
-What the app stores. Everything is saved on the phone in AsyncStorage. Full field list in `DATABASE-SCHEMA.md`.
+What the app stores. Everything is saved online in Supabase, so everyone sees the same requests. Full field list in `DATABASE-SCHEMA.md`.
 
-- **User:** first name, email, neighborhood, password hash (never the password), created date, demo or not
+- **User (profile):** first name, neighborhood, created date, demo or not. Email and password are handled by Supabase Auth and never shown to others
 - **Request:** who asked, title, details, category, when (now, today, this week), general area, map position, status (open, matched, done), helper
-- **Chat (thread):** which request, the asker, the helper, messages, each person's buddy
+- **Chat (thread):** which request, the asker and the helper
+- **Buddy:** for each chat, the trusted person each side told about the meet-up
 - **Message:** who sent it, text, time
 - **Report:** who reported, who was reported, which request, reason, time
 - **Passed and blocked lists:** for each user, the requests they skipped and the people they blocked
 
 ## Technical requirements
 
-- From the Project 2 brief for native apps: an Expo app that runs in Expo Go on a phone, with one flow that takes input, processes it, and saves and retrieves data on the phone.
-- Data storage: AsyncStorage (`@react-native-async-storage/async-storage`), one person's data on one phone. No external services or online database.
-- Only libraries that Expo Go already includes.
+- From the Project 2 brief for native apps: an Expo app that runs in Expo Go on a phone, with one flow that takes input, processes it, and saves and retrieves data.
+- Shared data: Supabase (online Postgres database and Supabase Auth for accounts), because askers and helpers are different people on different phones. Tables and rules: `supabase/schema.sql`.
+- The Supabase URL and public key live in `.env.local` (and in Vercel's environment variables), never in the code.
+- The same code also runs as a website (Expo for web), deployed on Vercel, so anyone can open it from a link.
+- Only libraries that work in Expo Go (`@supabase/supabase-js` and `react-native-url-polyfill` are plain JavaScript).
 
 ## Success criteria
 
 - A person outside the team completes the core flow without help
 - Asking for help takes under a minute
-- Data is still there after closing and reopening the app in Expo Go
+- Data is still there after closing and reopening the app, and a request posted on one phone shows up on another
 - Testers say the safety tools (general area only, bring a buddy, report) make them more comfortable meeting someone
 
 ## Milestones
@@ -224,8 +227,13 @@ What the app stores. Everything is saved on the phone in AsyncStorage. Full fiel
 
 **Milestone 7: Saved data**
 
-- **What gets built:** every screen reads from and writes to AsyncStorage instead of sample data; Me screen with Mark done and Reset app
+- **What gets built:** every screen reads from and writes to stored data instead of sample data (first AsyncStorage on the phone); Me screen with Mark done
 - **Done when:** after closing and reopening the app, accounts, requests and chats are all still there
+
+**Milestone 8: Shared data and live link**
+
+- **What gets built:** Supabase tables, rules and sample data (`supabase/`); accounts with Supabase Auth; the store reads and writes Supabase; a live web link on Vercel
+- **Done when:** two people on two different phones can post a request, offer help and chat, and the app opens from one link
 
 ## Assumptions and risks
 
@@ -234,7 +242,9 @@ What the app stores. Everything is saved on the phone in AsyncStorage. Full fiel
 - People feel comfortable asking for help.
 - A simple card system (pass / I can help) encourages people to take part.
 - Helping others improves people's sense of connection and purpose.
-- Risk: data lives on one phone, so two people on different phones can't see each other's requests. To test the two-sided flow, make two accounts on the same phone. A shared online database (such as Supabase) would be the next step, after talking to the instructor.
+- Risk: the app needs the internet. Without it, it shows "Couldn't reach HereToHelp" and nothing is saved.
+- Risk: messages arrive by checking every 5 seconds, not instantly.
+- Risk: demo requests are shared, so once one tester helps Rosa, nobody else sees her request. Run `supabase/seed.sql` again to reset them before a test.
 - Risk: the map is an illustration, not GPS. Pins show a general area, never an address.
 - Risk: reports are stored and block the person, but nobody reviews them yet.
 
@@ -242,4 +252,5 @@ What the app stores. Everything is saved on the phone in AsyncStorage. Full fiel
 
 - Problem statement, HMW and research findings: to be filled in from `docs/synthesis.md` after the interviews are written up.
 - Should demo neighbors stay in the build used for usability testing, or should testers start with an empty map?
+- The Class 13 slides say to talk to the instructor before using Supabase in a native app. Confirm with Prof. Dora that shared data is OK.
 - What should happen to a matched request if the helper never shows up?

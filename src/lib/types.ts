@@ -1,4 +1,4 @@
-/** The shapes of everything the app saves on the phone. */
+/** The shapes of the app's data. They mirror the Supabase tables in supabase/schema.sql. */
 
 export type Category = 'Errands' | 'Moving' | 'Tech' | 'Pets' | 'Rides' | 'Other';
 export type When = 'Now' | 'Today' | 'This week';
@@ -6,11 +6,11 @@ export type When = 'Now' | 'Today' | 'This week';
 export type User = {
   id: string;
   name: string;
-  email: string; // stored lowercase
+  /** Only filled in for the signed-in person. Other people's emails are never loaded. */
+  email?: string;
   neighborhood: string;
-  passwordHash: string; // SHA-256 of the password, never the password itself
   createdAt: number;
-  /** Demo neighbors are seeded on first launch. Nobody can sign in as them. */
+  /** Demo neighbors come from supabase/seed.sql. Nobody can sign in as them. */
   isDemo?: boolean;
 };
 
@@ -59,9 +59,8 @@ export type Report = {
   at: number;
 };
 
-/** Everything in storage, saved as one JSON value. */
+/** Everything the signed-in person can see, loaded from Supabase (src/lib/database.ts). */
 export type AppData = {
-  version: 1;
   users: User[];
   currentUserId: string | null;
   requests: HelpRequest[];

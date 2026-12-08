@@ -18,7 +18,7 @@ People have more free time than they realize, but often struggle to find meaning
 
 ## What it does
 
-- **Create an account** (saved on the phone) and sign in or out
+- **Create an account** (Supabase Auth) and sign in or out, from any phone or browser
 - **Near You:** an illustrated neighborhood map with a heart pin for each open request
 - **Requests:** one card at a time. Pass, or tap the heart to offer help
 - **Ask for a hand:** post what you need, when, and the general area
@@ -26,7 +26,7 @@ People have more free time than they realize, but often struggle to find meaning
 - **Safety:** Bring a buddy (name someone you trust before you meet) and Report (also blocks)
 - **Me:** your requests (mark done, remove), sign out
 
-Data is saved on the phone (AsyncStorage) and survives closing the app. Every screen has empty and error states. Details: `PRD.md`.
+Data is saved online in Supabase, so everyone sees the same requests and chats, and it's all still there after closing the app. Every screen has empty and error states. Details: `PRD.md`; tables: `DATABASE-SCHEMA.md`.
 
 ## How to run
 
@@ -35,6 +35,7 @@ Data is saved on the phone (AsyncStorage) and survives closing the app. Every sc
    ```bash
    npm install
    ```
+   Then copy `.env.example` to `.env.local` and paste in the Supabase project URL and publishable key (Supabase → Connect). `.env.local` is never committed.
 3. Start the app:
    ```bash
    npx expo start
@@ -45,10 +46,9 @@ Data is saved on the phone (AsyncStorage) and survives closing the app. Every sc
 On Windows you can also double-click `start-app.bat`, if you have it in this folder. It's a local helper and isn't committed.
 
 **Testing tips**
-- Five **demo neighbors** (sample data, `src/lib/sample-data.ts`) are saved on first launch so the map isn't empty. They reply once to your first message.
-- **Check it saves:** post a request or send a message, close Expo Go completely, reopen the app. It's still there.
-- To test both sides of a request on one phone, create a second account: Me → Sign out → Get started.
-- **Me → Reset app (testing)** erases everything on the phone and starts fresh.
+- Five **demo neighbors** (`supabase/seed.sql`) keep the map from being empty. They reply once to your first message. Demo requests are shared, so run `seed.sql` again in the Supabase SQL Editor to reset them before a test.
+- **Check it saves:** post a request or send a message, close the app completely, reopen it. It's still there.
+- **Two people:** sign in on two phones (or a phone and a laptop). A request posted on one shows up on the other within a few seconds.
 
 Checks: `npx tsc --noEmit` (types) and `npx expo lint` (lint).
 
@@ -64,13 +64,15 @@ Checks: `npx tsc --noEmit` (types) and `npx expo lint` (lint).
 README.md            this file
 PRD.md               product requirements (from docs/PRD-template.md)
 AGENTS.md            rules for AI coding agents (from docs/AGENTS-template.md)
-DATABASE-SCHEMA.md   what the app saves on the phone, table by table
+DATABASE-SCHEMA.md   the Supabase tables, column by column
+supabase/            schema.sql (tables and rules) and seed.sql (demo data)
+vercel.json          how Vercel builds the web version
 PROGRESS.md          running log of every change
 reflection.md        final reflection (written by me)
 .github/skills/      step-by-step skills for this repo
 src/app/             screens (Expo Router)
 src/components/      shared UI in the brand style
-src/lib/             data: store, storage, auth, sample data, types
+src/lib/             data: store, Supabase connection, database reads, types
 src/constants/       brand tokens
 assets/brand/        logo, Buddy mascot, category stickers, scenes, app icon
 docs/                research, design and testing
@@ -98,7 +100,7 @@ docs/                research, design and testing
 
 **Build**
 - Context file templates: `docs/PRD-template.md`, `docs/AGENTS-template.md`
-- Data: `DATABASE-SCHEMA.md` (AsyncStorage, on the phone)
+- Data: `DATABASE-SCHEMA.md` (Supabase), SQL in `supabase/`
 - Code trace of "I can help": `docs/code-trace.md`
 - System diagram: `docs/system-diagram.md`
 - Prompting log: `docs/prompting-log.md`

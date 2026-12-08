@@ -15,9 +15,8 @@ const statusTag: Record<RequestStatus, { label: string; tone: 'navy' | 'mint' | 
 
 /** Me: your profile, the requests you posted, and sign out. */
 export default function Me() {
-  const { data, currentUser, getUser, markDone, deleteRequest, signOut, resetApp } = useApp();
+  const { data, currentUser, getUser, markDone, deleteRequest, signOut } = useApp();
   const [error, setError] = useState<string | null>(null);
-  const [confirmReset, setConfirmReset] = useState(false);
   if (!data || !currentUser) return null;
 
   const mine = data.requests.filter((r) => r.ownerId === currentUser.id);
@@ -36,11 +35,6 @@ export default function Me() {
     router.replace('/welcome');
   }
 
-  async function doReset() {
-    const result = await resetApp();
-    if (!result.ok) return setError(result.error);
-    router.replace('/welcome');
-  }
 
   return (
     <Screen padded={false}>
@@ -52,7 +46,7 @@ export default function Me() {
         </View>
         <View style={{ marginTop: -8 }}>
           <Title size={28}>{currentUser.name}</Title>
-          <Body muted size={14}>{currentUser.neighborhood} · {currentUser.email}</Body>
+          <Body muted size={14}>{currentUser.neighborhood}{currentUser.email ? ` · ${currentUser.email}` : ''}</Body>
         </View>
 
         <View style={{ flexDirection: 'row', gap: 8 }}>
@@ -95,18 +89,6 @@ export default function Me() {
 
         <LabelPill>Account</LabelPill>
         <Button label="Sign out" variant="secondary" icon="log-out-outline" onPress={doSignOut} />
-        {confirmReset ? (
-          <Card style={{ backgroundColor: Colors.coralTint }}>
-            <Body bold>Erase everything on this phone?</Body>
-            <Body size={14}>This deletes every account, request and chat saved in HereToHelp on this phone and brings back the demo neighbors. It can&apos;t be undone.</Body>
-            <View style={{ flexDirection: 'row', gap: 8 }}>
-              <Button label="Cancel" variant="secondary" onPress={() => setConfirmReset(false)} style={{ flex: 1, minHeight: 46 }} />
-              <Button label="Erase" variant="danger" onPress={doReset} style={{ flex: 1, minHeight: 46 }} />
-            </View>
-          </Card>
-        ) : (
-          <Button label="Reset app (testing)" variant="danger" icon="trash-outline" onPress={() => setConfirmReset(true)} />
-        )}
       </View>
     </Screen>
   );

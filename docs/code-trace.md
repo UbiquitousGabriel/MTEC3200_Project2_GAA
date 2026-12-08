@@ -11,26 +11,25 @@
 
 ## The AI's trace (file and line for each step)
 
-Line numbers match the code as of the commit that added this file.
+Line numbers match the code as of the commit that added Supabase (2026-12-08).
 
 1. **`src/app/(tabs)/requests.tsx`, line 64.** The heart is an `IconButton` whose `onPress` is the `help` function, so a tap calls `help()`.
 2. **`requests.tsx`, line 34.** `help()` stops right away if there is no card showing or if something is already loading, so a double tap can't do it twice.
 3. **`requests.tsx`, lines 35–36.** It sets `busy` to `'help'` (the label under the buttons changes to "Opening a chat…") and clears any old error.
 4. **`requests.tsx`, line 37.** It calls `offerHelp(current.id)`, an action from `useApp()` (line 15), and waits for the answer.
-5. **`src/lib/store.tsx`, line 194.** `offerHelp` starts. It gets the signed-in user and the saved data.
-6. **`store.tsx`, lines 198–203.** It checks, in order: the request still exists, it isn't the helper's own request, the helper doesn't already have a chat for it (if so, it returns that chat), and it is still open. Any failure returns `{ ok: false, error }` with a plain message.
-7. **`store.tsx`, lines 204–211.** It builds a new chat (`Thread`): a new id, the request id, the asker, the helper, no messages yet, and no buddies.
-8. **`store.tsx`, lines 212–216.** It calls `commit()` with a change that adds the chat to the list and marks the request `matched` with this helper's id.
-9. **`store.tsx`, lines 97–101.** `commit()` makes the new copy of all the data.
-10. **`store.tsx`, line 102 → `src/lib/storage.ts`, line 29.** `saveData()` turns the data into text with `JSON.stringify` and saves it with `AsyncStorage.setItem` under the key `heretohelp:data:v1`, on the phone.
-11. **`store.tsx`, lines 103–105.** If saving fails, it returns the error "Couldn't save on this phone…" and nothing on screen changes.
-12. **`store.tsx`, lines 106–108.** If saving worked, it updates the data in memory (`setData`), so every screen redraws with the request matched.
-13. **`store.tsx`, line 217.** `offerHelp` returns `{ ok: true, value: <chat id> }`.
-14. **`requests.tsx`, lines 38–39.** Back on the screen, `busy` is cleared. If the answer was an error, it shows in the red `ErrorBanner` and the function stops.
-15. **`requests.tsx`, line 40.** If it worked, `router.push('/chat/<id>')` opens the chat screen.
-16. **`src/app/chat/[id].tsx`, lines 16 and 26.** The chat screen reads the id from the address and finds that chat in the saved data, so it shows the request and an empty conversation, ready for the first message.
+5. **`src/lib/store.tsx`, lines 250–252.** `offerHelp` starts and checks someone is signed in.
+6. **`store.tsx`, lines 254–255.** Inside `save()`, it calls the database function `offer_help` on Supabase with the request id (`supabase.rpc`).
+7. **`supabase/schema.sql`, lines 149–152.** On the database, `offer_help()` checks the person is signed in, locks the request row (`for update`) so two helpers can't grab it at the same moment, and checks it still exists and isn't the helper's own.
+8. **`schema.sql`, lines 153–155.** If this helper already has a chat for it, it returns that chat. If the request isn't open any more, it stops with "Someone else is already helping with this one."
+9. **`schema.sql`, lines 156–157.** It creates the chat (`threads` row) and marks the request `matched` with this helper's id, then returns the chat id. Both changes are now saved online.
+10. **`store.tsx`, lines 142–145 (in `save()`).** If Supabase sent back an error, `friendly()` turns it into a plain message and `save()` returns it. If the internet is down, it returns "Couldn't reach HereToHelp…".
+11. **`store.tsx`, line 147 → lines 81–85.** If it worked, `save()` calls `refresh()`, which runs `fetchAll()` in `src/lib/database.ts` to read the tables again and `setData(next)`, so every screen redraws with the request matched and the new chat.
+12. **`store.tsx`, line 259.** `offerHelp` returns `{ ok: true, value: <chat id> }`.
+13. **`requests.tsx`, lines 38–39.** Back on the screen, `busy` is cleared. If the answer was an error, it shows in the red `ErrorBanner` and the function stops.
+14. **`requests.tsx`, line 40.** If it worked, `router.push('/chat/<id>')` opens the chat screen.
+15. **`src/app/chat/[id].tsx`, lines 16 and 26.** The chat screen reads the id from the address and finds that chat in the loaded data, so it shows the request and an empty conversation, ready for the first message.
 
-Because the request is now `matched`, it no longer appears on the map or in Requests for anyone else (`store.tsx`, `browsableRequests` and `mapRequests` only keep `open` requests).
+Because the request is now `matched`, it no longer appears on the map or in Requests for anyone (`store.tsx`, lines 357 and 364 only keep `open` requests). The asker sees the new chat in Messages the next time their app reloads, within 5 seconds.
 
 ---
 

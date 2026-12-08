@@ -1,133 +1,153 @@
 # Database schema: HereToHelp
 
-**Where data lives:** on the phone, in AsyncStorage (Class 13: "Native app, one person's data → AsyncStorage, saved on the phone"). There is no online database.
+**Where data lives:** online, in a Supabase database (Class 13: "Native app, shared data → Supabase"). Everyone who uses the app sees the same requests, so a neighbor on one phone can help someone on another phone.
 
-**How it is saved:** all tables are saved together as one JSON value under the key `heretohelp:data:v1` (`src/lib/storage.ts`). Each "table" below is a list inside that value, and each "row" is one item in the list. The shapes are defined in `src/lib/types.ts`.
+**How it is set up:** every table, rule and database function is in `supabase/schema.sql`. Paste it into Supabase → SQL Editor and run it once. The sample data is in `supabase/seed.sql`.
 
-**When it is saved:** every time the user adds or changes something (sign up, post a request, I can help, send a message, add a buddy, report, mark done, pass). Every action goes through `commit()` in `src/lib/store.tsx`, which saves to AsyncStorage first and only then updates the screen. The data is loaded when the app opens, so it is still there after closing and reopening the app.
+**How the app connects:** `src/lib/supabase.ts` connects with the project URL and public key from `.env.local` (never committed; see `.env.example`). `src/lib/database.ts` reads the tables. Every change goes through an action in `src/lib/store.tsx`, which saves to Supabase and then reloads. While someone is signed in, the app also reloads every 5 seconds, so new requests and messages from other people appear.
 
-**First launch:** if nothing is saved yet, the app saves the sample data from `src/lib/sample-data.ts` (demo neighbors and their requests). After that, every screen reads the saved copy, not the sample file. **Me → Reset app** wipes the saved data and starts over with the sample data.
+**Accounts:** Supabase Auth handles sign up and sign in. Passwords are never stored in these tables or seen by the app's own code. When someone signs up, a database trigger (`handle_new_user`) makes their row in `profiles`.
 
-Types used below: **text**, **number**, **true/false**, **date** (stored as a number: milliseconds since 1970), **list**.
+**Who can see what:** row level security is on for every table (rules at the bottom of `schema.sql`):
+- Anyone signed in can see profiles (first name and neighborhood) and requests.
+- Only the two people in a chat can see its messages and buddies.
+- Your passes, blocks and reports are private to you.
+- You can only post, change or remove your own things. "I can help" goes through the `offer_help()` function, so two helpers can't take the same request.
+
+Types used below: **uuid** (a long unique id), **text**, **number** (real), **true/false** (boolean), **date** (timestamptz). Supabase makes **id** and **created_at** automatically.
 
 ---
 
-## Top level (`AppData`)
+## profiles
 
 | Column | Type | Required | What it is for |
 |---|---|---|---|
-| version | number | yes | Format version. Always `1`. The app refuses data in an unknown format |
-| users | list of User | yes | The users table |
-| currentUserId | text | no | Id of the user signed in on this phone. Empty when signed out |
-| requests | list of Request | yes | The requests table |
-| threads | list of Thread | yes | The chats table |
-| reports | list of Report | yes | The reports table |
-| passed | list per user | yes | For each user id, the request ids they passed on |
-| blocked | list per user | yes | For each user id, the user ids they reported (and so blocked) |
-
-## users
-
-| Column | Type | Required | What it is for |
-|---|---|---|---|
-| id | text | yes | Unique id, e.g. `user-…` (made by `newId()` in `src/lib/auth.ts`) |
+| id | uuid | yes | Same id as the person's Supabase Auth account. Fixed ids for demo neighbors |
 | name | text | yes | First name shown to neighbors |
-| email | text | yes | Used to sign in. Stored in lowercase. Never shown to other users |
 | neighborhood | text | yes | Shown under the name, e.g. "Bed-Stuy" |
-| passwordHash | text | yes | SHA-256 hash of email + password. The password itself is never saved. Empty for demo neighbors, so nobody can sign in as them |
-| createdAt | date | yes | When the account was made |
-| isDemo | true/false | no | `true` for sample neighbors |
+| is_demo | true/false | yes | `true` for sample neighbors. Nobody can sign in as them |
+| demo_reply | text | no | What a demo neighbor answers to your first message |
+| created_at | date | yes | When the account was made |
+
+Email lives only in Supabase Auth. The app shows you your own email and never loads anyone else's.
 
 ## requests
 
 | Column | Type | Required | What it is for |
 |---|---|---|---|
-| id | text | yes | Unique id, e.g. `req-…` |
-| ownerId | text | yes | The user who asked (links to `users.id`) |
+| id | uuid | yes | Made by Supabase |
+| owner_id | uuid | yes | Who asked (links to `profiles.id`) |
 | title | text | yes | What they need, 5–80 characters |
-| details | text | no | Anything a helper should know (the form allows up to 500 characters). Saved as empty text when left blank |
+| details | text | yes | Anything a helper should know, up to 500 characters. Empty text when left blank |
 | category | text | yes | One of: Errands, Moving, Tech, Pets, Rides, Other |
-| when | text | yes | One of: Now, Today, This week |
-| area | text | yes | General area only, e.g. "Near Fulton St". Never an exact address. Defaults to the user's neighborhood |
-| mapX | number | yes | Where the pin sits on the illustrated map, 0 to 1 across |
-| mapY | number | yes | Where the pin sits on the illustrated map, 0 to 1 down |
+| when_needed | text | yes | One of: Now, Today, This week |
+| area | text | yes | General area only, e.g. "Near Fulton St". Never an exact address. Defaults to the person's neighborhood |
+| map_x | number | yes | Where the pin sits on the illustrated map, 0 to 1 across |
+| map_y | number | yes | Where the pin sits on the illustrated map, 0 to 1 down |
 | status | text | yes | `open` → `matched` (someone tapped I can help) → `done` |
-| helperId | text | no | The user helping (links to `users.id`). Set when matched |
-| createdAt | date | yes | When it was posted |
+| helper_id | uuid | no | Who is helping (links to `profiles.id`). Set when matched |
+| created_at | date | yes | When it was posted |
 
 ## threads (chats)
 
 | Column | Type | Required | What it is for |
 |---|---|---|---|
-| id | text | yes | Unique id, e.g. `chat-…` |
-| requestId | text | yes | The request this chat is about (links to `requests.id`) |
-| askerId | text | yes | The person who asked (links to `users.id`) |
-| helperId | text | yes | The person helping (links to `users.id`) |
-| messages | list of Message | yes | The conversation, oldest first |
-| buddies | list per user | yes | For each user id, the name of the trusted person they told about the meet-up |
+| id | uuid | yes | Made by Supabase |
+| request_id | uuid | yes | The request this chat is about (links to `requests.id`). Removing the request removes the chat |
+| asker_id | uuid | yes | The person who asked (links to `profiles.id`) |
+| helper_id | uuid | yes | The person helping (links to `profiles.id`) |
+| created_at | date | yes | When "I can help" was tapped |
 
-### messages (inside each thread)
+One chat per request and helper (`unique (request_id, helper_id)`).
+
+## messages
 
 | Column | Type | Required | What it is for |
 |---|---|---|---|
-| id | text | yes | Unique id, e.g. `msg-…` |
-| fromId | text | yes | Who sent it (links to `users.id`) |
+| id | uuid | yes | Made by Supabase |
+| thread_id | uuid | yes | Which chat (links to `threads.id`) |
+| from_id | uuid | yes | Who sent it (links to `profiles.id`) |
 | text | text | yes | The message, 1–1,000 characters |
-| at | date | yes | When it was sent |
+| created_at | date | yes | When it was sent |
+
+## buddies
+
+| Column | Type | Required | What it is for |
+|---|---|---|---|
+| thread_id | uuid | yes | Which chat (links to `threads.id`) |
+| user_id | uuid | yes | Whose buddy it is (links to `profiles.id`) |
+| name | text | yes | The trusted person they told about the meet-up, 1–60 characters |
 
 ## reports
 
 | Column | Type | Required | What it is for |
 |---|---|---|---|
-| id | text | yes | Unique id, e.g. `report-…` |
-| reporterId | text | yes | Who made the report (links to `users.id`) |
-| reportedUserId | text | yes | Who was reported (links to `users.id`) |
-| requestId | text | no | The request it was about, if any |
+| id | uuid | yes | Made by Supabase |
+| reporter_id | uuid | yes | Who reported (links to `profiles.id`) |
+| reported_user_id | uuid | yes | Who was reported (links to `profiles.id`) |
+| request_id | uuid | no | The request it was about, if any |
 | reason | text | yes | One of the reasons in `src/constants/report.ts` |
-| at | date | yes | When it was reported |
+| created_at | date | yes | When it was reported |
+
+## passes
+
+| Column | Type | Required | What it is for |
+|---|---|---|---|
+| user_id | uuid | yes | Who passed (links to `profiles.id`) |
+| request_id | uuid | yes | The request they skipped in the Requests tab |
+
+## blocks
+
+| Column | Type | Required | What it is for |
+|---|---|---|---|
+| user_id | uuid | yes | Who blocked (links to `profiles.id`) |
+| blocked_id | uuid | yes | Who they reported. Their requests and chats are hidden from `user_id` |
 
 ## How the tables connect
 
 ```
-users ──< requests        (requests.ownerId, requests.helperId)
-requests ──< threads      (threads.requestId)
-users ──< threads         (threads.askerId, threads.helperId)
-threads ──< messages      (inside each thread)
-users ──< reports         (reports.reporterId, reports.reportedUserId)
+profiles ──< requests       (requests.owner_id, requests.helper_id)
+requests ──< threads        (threads.request_id)
+profiles ──< threads        (threads.asker_id, threads.helper_id)
+threads  ──< messages       (messages.thread_id)
+threads  ──< buddies        (buddies.thread_id)
+profiles ──< reports        (reports.reporter_id, reports.reported_user_id)
+profiles ──< passes, blocks (user_id)
 ```
 
 ---
 
-## Sample data (rows saved on first launch)
+## Sample data (`supabase/seed.sql`)
 
-From `src/lib/sample-data.ts`. The names are made up; they are not research participants.
+The names are made up; they are not research participants. Run `seed.sql` again any time to put the demo requests back to how they started (for example, before a usability test).
 
-### users
+### profiles
 
-| id | name | email | neighborhood | passwordHash | isDemo |
-|---|---|---|---|---|---|
-| demo-rosa | Rosa | demo-rosa@heretohelp.local | Bed-Stuy | (empty) | true |
-| demo-dev | Dev | demo-dev@heretohelp.local | Bed-Stuy | (empty) | true |
-| demo-sam | Sam | demo-sam@heretohelp.local | Clinton Hill | (empty) | true |
-| demo-ana | Ana | demo-ana@heretohelp.local | Fort Greene | (empty) | true |
-| demo-lou | Lou | demo-lou@heretohelp.local | Bed-Stuy | (empty) | true |
+| id | name | neighborhood | is_demo |
+|---|---|---|---|
+| 00000000-0000-4000-8000-000000000001 | Rosa | Bed-Stuy | true |
+| 00000000-0000-4000-8000-000000000002 | Dev | Bed-Stuy | true |
+| 00000000-0000-4000-8000-000000000003 | Sam | Clinton Hill | true |
+| 00000000-0000-4000-8000-000000000004 | Ana | Fort Greene | true |
+| 00000000-0000-4000-8000-000000000005 | Lou | Bed-Stuy | true |
 
 ### requests
 
-| id | ownerId | title | category | when | area | status | helperId |
-|---|---|---|---|---|---|---|---|
-| req-demo-1 | demo-rosa | Groceries up 4 flights | Errands | Today | Near Tompkins Ave | open | |
-| req-demo-2 | demo-dev | Set up a new phone | Tech | This week | Near Nostrand Ave | open | |
-| req-demo-3 | demo-sam | Move a couch to the curb | Moving | This week | Near Classon Ave | open | |
-| req-demo-4 | demo-ana | Walk my dog this week | Pets | This week | Near Fort Greene Park | open | |
-| req-demo-5 | demo-lou | Pick up a prescription | Errands | Today | Near Fulton St | open | |
-| req-demo-6 | demo-dev | Return my library books | Errands | This week | Near Lewis Ave | done | demo-ana |
+| owner | title | category | when_needed | area | status | helper |
+|---|---|---|---|---|---|---|
+| Rosa | Groceries up 4 flights | Errands | Today | Near Tompkins Ave | open | |
+| Dev | Set up a new phone | Tech | This week | Near Nostrand Ave | open | |
+| Sam | Move a couch to the curb | Moving | This week | Near Classon Ave | open | |
+| Ana | Walk my dog this week | Pets | This week | Near Fort Greene Park | open | |
+| Lou | Pick up a prescription | Errands | Today | Near Fulton St | open | |
+| Dev | Return my library books | Errands | This week | Near Lewis Ave | done | Ana |
 
-threads, reports, passed and blocked start empty. They fill up as the user uses the app.
+The other tables start empty and fill up as people use the app.
 
 ---
 
 ## Review (Class 13 checklist)
 
-- **One table for each item in the PRD's Data section?** Yes: users, requests, threads (with messages), reports, plus the passed and blocked lists.
-- **Does each column match a field in the sample data?** Yes. The sample data uses the same `types.ts` shapes, so the app won't build if they don't match.
-- **No columns for personal information such as phone numbers or addresses?** None. Requests store a general area, never an address, and the Ask form warns against typing one. Email is kept only for signing in on this phone and is never shown to other users.
+- **One table for each item in the PRD's Data section?** Yes: profiles (users), requests, threads (chats), messages, buddies, reports, passes and blocks.
+- **Does each column match a field in the sample data?** Yes. `src/lib/database.ts` turns each row into the shapes in `src/lib/types.ts`, and the seed uses the same columns.
+- **No columns for personal information such as phone numbers or addresses?** None. Requests store a general area, never an address, and the Ask form warns against typing one. Email stays in Supabase Auth and isn't shown to other people.

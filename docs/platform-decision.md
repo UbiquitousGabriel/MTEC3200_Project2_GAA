@@ -31,7 +31,7 @@ That points to the phone people already carry, not a computer or a fixed device.
 
 ## What this means for the build
 
-- Data is saved **on the phone** with AsyncStorage, which meets "one flow that saves and retrieves data on a phone."
+- Data was first saved **on the phone** with AsyncStorage. On 2026-12-08 it moved to **Supabase** (online), because askers and helpers are different people on different phones. AsyncStorage now only keeps the sign-in session.
 - Only packages that Expo Go already includes. No App Store publishing (out of scope).
 - Demo: Expo Go on a phone, plus a screen recording. `npx expo start --tunnel` when campus wifi blocks the connection.
-- Known limit: without a server, accounts and messages live on one phone. To test the two-person flow, make two accounts on the same phone. A backend such as Supabase would be the next step.
+- The same code also builds for the web and is deployed on Vercel, so the app opens from a link on any phone or laptop.

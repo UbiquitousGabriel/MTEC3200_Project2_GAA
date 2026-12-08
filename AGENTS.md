@@ -15,13 +15,14 @@ Read `PRD.md` before starting any task.
 - Expo (React Native), SDK 58, with Expo Router (screens live in `src/app/`)
 - Runs in Expo Go
 - No component library. Shared components are in `src/components/ui.tsx`, styled with the tokens in `src/constants/theme.ts`
-- Data storage: AsyncStorage (`@react-native-async-storage/async-storage`), saved on the phone. Fields are listed in `DATABASE-SCHEMA.md`
-- Fonts: Baloo 2, Nunito and Kalam (`@expo-google-fonts`). Icons: Ionicons (`@expo/vector-icons`). Password hashing: `expo-crypto`
+- Data storage: Supabase (`@supabase/supabase-js`): an online database plus Supabase Auth for accounts. Tables are listed in `DATABASE-SCHEMA.md`; the SQL is in `supabase/`. AsyncStorage only keeps the sign-in session on the phone
+- Also runs on the web (Expo for web), deployed on Vercel from the `main` branch
+- Fonts: Baloo 2, Nunito and Kalam (`@expo-google-fonts`). Icons: Ionicons (`@expo/vector-icons`)
 
 ## Commands
 
-- **Run the app:** `npx expo start` (scan the QR code with Expo Go). Use `npx expo start --tunnel` if the phone can't connect on campus wifi
-- **Build:** `npx expo export` (checks that the app bundles). Typecheck with `npm run typecheck`, lint with `npm run lint`
+- **Run the app:** copy `.env.example` to `.env.local` and fill in the Supabase URL and key, then `npx expo start` (scan the QR code with Expo Go). Use `npx expo start --tunnel` if the phone can't connect on campus wifi
+- **Build:** `npx expo export --platform web` (what Vercel runs, see `vercel.json`). Typecheck with `npm run typecheck`, lint with `npm run lint`
 - **Install a package:** `npx expo install <package>`
 
 ## Project structure
@@ -29,7 +30,8 @@ Read `PRD.md` before starting any task.
 - `docs/`: research, design, and testing files. Do not edit
 - `src/app/`: one file per screen. `(tabs)/` holds the five tab screens; `request/[id].tsx` and `chat/[id].tsx` are detail screens
 - `src/components/`: shared building blocks (`ui.tsx`, `RequestCard.tsx`, `TabBar.tsx`)
-- `src/lib/`: data. `types.ts` (shapes), `sample-data.ts` (demo neighbors), `storage.ts` (AsyncStorage), `store.tsx` (every action that reads or changes data)
+- `src/lib/`: data. `types.ts` (shapes), `supabase.ts` (the connection), `database.ts` (reads the tables), `store.tsx` (every action that reads or changes data)
+- `supabase/`: `schema.sql` (tables, security rules, database functions) and `seed.sql` (demo neighbors)
 - `src/constants/`: brand tokens (`theme.ts`) and report reasons
 - `assets/brand/`: logo, Buddy mascot, category stickers, icon and splash
 - `.github/skills/`: step-by-step skills for this repo (`add-screen`, `add-store-action`)
@@ -45,7 +47,8 @@ Read `PRD.md` before starting any task.
 - Keep the code simple. Choose the clearest solution over the most advanced one
 - Never put API keys or passwords in code. Use `.env.local`
 - After every code change, add a dated entry to `PROGRESS.md` describing what changed
-- All reads and writes go through `useApp()` in `src/lib/store.tsx`. Screens never call AsyncStorage directly
+- All reads and writes go through `useApp()` in `src/lib/store.tsx`. Screens never call Supabase directly
+- Any change to a table goes in `supabase/schema.sql` and `DATABASE-SCHEMA.md` in the same step, with row level security on
 - Every new action checks its input and returns `{ ok: false, error }` with a plain-language message when something is wrong
 - Every screen has an empty state and an error state (`EmptyState` and `ErrorBanner` in `src/components/ui.tsx`)
 - Never put research participants' names or contact details in code, sample data or docs. Use P1, P2, …

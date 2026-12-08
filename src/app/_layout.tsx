@@ -42,7 +42,7 @@ export default function RootLayout() {
   );
 }
 
-/** Shows a loading or error state until the saved data is ready. */
+/** Shows a loading or error state until the data from Supabase is ready. */
 function DataGate() {
   const { status, loadError, retryLoad } = useApp();
 
@@ -57,9 +57,9 @@ function DataGate() {
   if (status === 'error') {
     return (
       <View style={{ flex: 1, justifyContent: 'center', gap: 16, padding: 24, backgroundColor: Colors.cream }}>
-        <Title>We couldn&apos;t open your data</Title>
-        <ErrorBanner message={loadError ?? 'Something went wrong reading this phone’s storage.'} />
-        <Body muted>Your requests and messages are saved on this phone. Try again, and if it keeps happening, restart the app.</Body>
+        <Title>We couldn&apos;t load HereToHelp</Title>
+        <ErrorBanner message={loadError ?? 'Something went wrong loading your data.'} />
+        <Body muted>Your requests and messages are saved online. Check your internet and try again.</Body>
         <Button label="Try again" icon="refresh-outline" onPress={retryLoad} />
       </View>
     );
