@@ -19,6 +19,7 @@ import {
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { Colors, Fonts, Radius, sticker } from '@/constants/theme';
+import type { Category } from '@/lib/types';
 
 /** Shared building blocks. Each one follows the HereToHelp brand guide. */
 
@@ -152,14 +153,15 @@ export function IconButton({ icon, label, onPress, tone = 'light', size = 46 }: 
 }
 
 /** Selectable pill: categories, "when", report reasons. */
-export function Chip({ label, selected, onPress }: { label: string; selected: boolean; onPress: () => void }) {
+export function Chip({ label, selected, onPress, image }: { label: string; selected: boolean; onPress: () => void; image?: ImageSourcePropType }) {
   return (
     <Pressable
       accessibilityRole="button"
       accessibilityState={{ selected }}
       accessibilityLabel={label}
       onPress={onPress}
-      style={[styles.chip, selected ? { backgroundColor: Colors.navy, borderColor: Colors.navy } : { backgroundColor: Colors.white, borderColor: Colors.line }]}>
+      style={[styles.chip, image ? { flexDirection: 'row', alignItems: 'center', gap: 6, paddingLeft: 8 } : null, selected ? { backgroundColor: Colors.navy, borderColor: Colors.navy } : { backgroundColor: Colors.white, borderColor: Colors.line }]}>
+      {image ? <Image source={image} style={{ width: 28, height: 28 }} resizeMode="contain" accessibilityIgnoresInvertColors /> : null}
       <Text style={[styles.chipText, { color: selected ? Colors.white : Colors.navy }]}>{label}</Text>
     </Pressable>
   );
@@ -238,14 +240,36 @@ export function EmptyState({ image, title, body, action }: { image: ImageSourceP
   );
 }
 
+/** Brand art from assets/brand (see docs/brand/README.md for where each one is used). */
 export const images = {
   logo: require('@/assets/brand/logo-mark.png'),
-  hero: require('@/assets/brand/hero-scene.jpg'),
-  city: require('@/assets/brand/scene-city.jpg'),
-  buddyThumbsUp: require('@/assets/brand/buddy-thumbsup.png'),
+  logoWhite: require('@/assets/brand/logo-white.png'),
+  hero: require('@/assets/brand/scene-fistbump.jpg'),
+  city: require('@/assets/brand/scene-brownstones.jpg'),
+  buddyWave: require('@/assets/brand/buddy-wave.png'),
+  buddyPhone: require('@/assets/brand/buddy-phone.png'),
   buddyHeart: require('@/assets/brand/buddy-heart.png'),
   buddyClipboard: require('@/assets/brand/buddy-clipboard.png'),
   buddyCheer: require('@/assets/brand/buddy-cheer.png'),
+  buddyPark: require('@/assets/brand/buddy-park.png'),
+  buddySpeech: require('@/assets/brand/buddy-speech.png'),
+  buddyRest: require('@/assets/brand/buddy-rest.png'),
+  iconPin: require('@/assets/brand/icon-pin.png'),
+  iconChat: require('@/assets/brand/icon-chat.png'),
+  iconGroup: require('@/assets/brand/icon-group.png'),
+  iconHandshake: require('@/assets/brand/icon-handshake.png'),
+  iconChecklist: require('@/assets/brand/icon-checklist.png'),
+  iconBell: require('@/assets/brand/icon-bell.png'),
+};
+
+/** One sticker per kind of help, shown on request cards and the Ask form. */
+export const categoryArt: Record<Category, ImageSourcePropType> = {
+  Errands: require('@/assets/brand/cat-errands.png'),
+  Moving: require('@/assets/brand/cat-moving.png'),
+  Tech: require('@/assets/brand/cat-tech.png'),
+  Pets: require('@/assets/brand/cat-pets.png'),
+  Rides: require('@/assets/brand/cat-rides.png'),
+  Other: require('@/assets/brand/cat-other.png'),
 };
 
 const styles = StyleSheet.create({

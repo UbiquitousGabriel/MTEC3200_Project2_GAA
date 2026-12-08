@@ -1,8 +1,8 @@
 import { router } from 'expo-router';
 import { useState } from 'react';
-import { Pressable, Text, View } from 'react-native';
+import { Image, Pressable, Text, View } from 'react-native';
 
-import { Body, Button, ErrorBanner, Field, IconButton, Screen, Title } from '@/components/ui';
+import { Body, Button, ErrorBanner, Field, IconButton, Screen, Title, images } from '@/components/ui';
 import { Colors, Fonts } from '@/constants/theme';
 import { useApp } from '@/lib/store';
 
@@ -24,8 +24,11 @@ export default function SignIn() {
 
   return (
     <Screen style={{ paddingBottom: 40 }}>
-      <IconButton icon="arrow-back" label="Back" onPress={() => (router.canGoBack() ? router.back() : router.replace('/welcome'))} />
-      <View style={{ gap: 4, marginTop: 24 }}>
+      <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'flex-start' }}>
+        <IconButton icon="arrow-back" label="Back" onPress={() => (router.canGoBack() ? router.back() : router.replace('/welcome'))} />
+        <Image source={images.buddyWave} style={{ width: 110, height: 110 }} resizeMode="contain" accessibilityIgnoresInvertColors />
+      </View>
+      <View style={{ gap: 4 }}>
         <Title size={38}>Welcome back!</Title>
         <Body muted>Your neighbors missed you.</Body>
       </View>

@@ -69,7 +69,7 @@ export default function Requests() {
         </>
       ) : (
         <EmptyState
-          image={images.buddyClipboard}
+          image={images.buddyRest}
           title="No more requests right now"
           body={passedCount > 0 ? `You passed on ${passedCount}. You can look at them again, or ask for a hand yourself.` : 'When a neighbor posts a request, it shows up here.'}
           action={

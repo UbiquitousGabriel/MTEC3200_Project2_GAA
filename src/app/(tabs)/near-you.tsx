@@ -107,7 +107,7 @@ export default function NearYou() {
           </Card>
         ) : (
           <Card raised style={{ flexDirection: 'row', alignItems: 'center', gap: 12 }}>
-            <Image source={images.buddyClipboard} style={{ width: 64, height: 72 }} resizeMode="contain" accessibilityIgnoresInvertColors />
+            <Image source={images.buddyPark} style={{ width: 72, height: 72 }} resizeMode="contain" accessibilityIgnoresInvertColors />
             <View style={{ flex: 1, gap: 8 }}>
               <Title size={18}>No requests nearby yet</Title>
               <Button label="Ask for a hand" onPress={() => router.push('/ask')} />

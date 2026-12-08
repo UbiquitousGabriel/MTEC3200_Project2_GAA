@@ -2,7 +2,7 @@ import { router } from 'expo-router';
 import { useState } from 'react';
 import { Image, View } from 'react-native';
 
-import { Body, Button, Chip, ErrorBanner, Field, Hand, Screen, Title, images } from '@/components/ui';
+import { Body, Button, Chip, ErrorBanner, Field, Hand, Screen, Title, categoryArt, images } from '@/components/ui';
 import { Colors } from '@/constants/theme';
 import { useApp } from '@/lib/store';
 import type { Category, When } from '@/lib/types';
@@ -40,7 +40,7 @@ export default function Ask() {
     <Screen>
       <Title>Ask for a hand</Title>
       <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10, backgroundColor: Colors.mint, borderRadius: 24, padding: 8 }}>
-        <Image source={images.buddyClipboard} style={{ width: 64, height: 70 }} resizeMode="contain" accessibilityIgnoresInvertColors />
+        <Image source={images.buddyClipboard} style={{ width: 72, height: 72 }} resizeMode="contain" accessibilityIgnoresInvertColors />
         <View style={{ flex: 1 }}>
           <Hand size={18}>No ask is too small. Your neighbors want to help!</Hand>
         </View>
@@ -49,7 +49,7 @@ export default function Ask() {
       <Body bold size={14}>What kind of help?</Body>
       <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8 }}>
         {categories.map((c) => (
-          <Chip key={c} label={c} selected={category === c} onPress={() => setCategory(c)} />
+          <Chip key={c} label={c} image={categoryArt[c]} selected={category === c} onPress={() => setCategory(c)} />
         ))}
       </View>
 

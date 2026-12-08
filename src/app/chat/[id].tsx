@@ -39,7 +39,7 @@ export default function Chat() {
     return (
       <SafeAreaView style={{ flex: 1, backgroundColor: Colors.cream, padding: 20, gap: 16 }}>
         <IconButton icon="arrow-back" label="Back" onPress={back} />
-        <EmptyState image={images.buddyHeart} title="This chat is gone" body="The request was removed, so its chat was too." />
+        <EmptyState image={images.buddySpeech} title="This chat is gone" body="The request was removed, so its chat was too." />
       </SafeAreaView>
     );
   }

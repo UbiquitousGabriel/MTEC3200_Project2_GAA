@@ -16,7 +16,7 @@ export default function Messages() {
       <Title>Messages</Title>
       {threads.length === 0 ? (
         <EmptyState
-          image={images.buddyHeart}
+          image={images.buddySpeech}
           title="No messages yet"
           body="When you offer help, or someone offers to help you, your chat shows up here."
           action={<Button label="Find someone to help" onPress={() => router.push('/requests')} style={{ alignSelf: 'stretch' }} />}
@@ -51,7 +51,7 @@ export default function Messages() {
         </View>
       )}
       <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10, backgroundColor: Colors.mint, borderRadius: 22, padding: 10 }}>
-        <Image source={images.buddyThumbsUp} style={{ width: 56, height: 44 }} resizeMode="contain" accessibilityIgnoresInvertColors />
+        <Image source={images.iconHandshake} style={{ width: 48, height: 48 }} resizeMode="contain" accessibilityIgnoresInvertColors />
         <Body size={14} style={{ flex: 1 }}>
           <Body bold size={14}>Safety tip: </Body>meet somewhere public and add a buddy before you go.
         </Body>

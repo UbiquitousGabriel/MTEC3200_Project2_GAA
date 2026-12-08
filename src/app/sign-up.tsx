@@ -29,7 +29,7 @@ export default function SignUp() {
     <Screen style={{ paddingBottom: 40 }}>
       <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'flex-start' }}>
         <IconButton icon="arrow-back" label="Back" onPress={() => (router.canGoBack() ? router.back() : router.replace('/welcome'))} />
-        <Image source={images.buddyThumbsUp} style={{ width: 120, height: 84 }} resizeMode="contain" accessibilityIgnoresInvertColors />
+        <Image source={images.buddyPhone} style={{ width: 110, height: 110 }} resizeMode="contain" accessibilityIgnoresInvertColors />
       </View>
       <View style={{ gap: 4 }}>
         <Title size={36}>Join your neighbors</Title>
