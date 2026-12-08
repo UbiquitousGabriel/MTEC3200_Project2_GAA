@@ -97,6 +97,11 @@ create trigger on_auth_user_created
 
 -- ---------- Who can see and change what (row level security) ----------
 
+-- Let signed-in people use the tables through the app's API. The policies below still decide which rows.
+-- Signed-out visitors (anon) get no access at all.
+grant usage on schema public to authenticated;
+grant select, insert, update, delete on all tables in schema public to authenticated;
+
 alter table public.profiles enable row level security;
 alter table public.requests enable row level security;
 alter table public.threads enable row level security;
