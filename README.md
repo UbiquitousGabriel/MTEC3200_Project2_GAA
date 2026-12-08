@@ -45,7 +45,8 @@ Data is saved on the phone (AsyncStorage) and survives closing the app. Every sc
 On Windows you can also double-click `start-app.bat`, if you have it in this folder. It's a local helper and isn't committed.
 
 **Testing tips**
-- Five **demo neighbors** fill the map on first launch and reply once to your first message.
+- Five **demo neighbors** (sample data, `src/lib/sample-data.ts`) are saved on first launch so the map isn't empty. They reply once to your first message.
+- **Check it saves:** post a request or send a message, close Expo Go completely, reopen the app. It's still there.
 - To test both sides of a request on one phone, create a second account: Me → Sign out → Get started.
 - **Me → Reset app (testing)** erases everything on the phone and starts fresh.
 
@@ -61,16 +62,17 @@ Checks: `npx tsc --noEmit` (types) and `npx expo lint` (lint).
 
 ```
 README.md            this file
-PRD.md               product requirements
-AGENTS.md            rules for AI coding agents
+PRD.md               product requirements (from docs/PRD-template.md)
+AGENTS.md            rules for AI coding agents (from docs/AGENTS-template.md)
+DATABASE-SCHEMA.md   what the app saves on the phone, table by table
 PROGRESS.md          running log of every change
 reflection.md        final reflection (written by me)
 .github/skills/      step-by-step skills for this repo
 src/app/             screens (Expo Router)
 src/components/      shared UI in the brand style
-src/lib/             data: store, storage, auth, seed, types
+src/lib/             data: store, storage, auth, sample data, types
 src/constants/       brand tokens
-assets/brand/        logo, mascot, scenes, app icon
+assets/brand/        logo, Buddy mascot, category stickers, scenes, app icon
 docs/                research, design and testing
 ```
 
@@ -95,6 +97,9 @@ docs/                research, design and testing
 - Usability tests: `docs/usability-test-P#.md` (template: `docs/usability-test-template.md`)
 
 **Build**
+- Context file templates: `docs/PRD-template.md`, `docs/AGENTS-template.md`
+- Data: `DATABASE-SCHEMA.md` (AsyncStorage, on the phone)
+- Code trace of "I can help": `docs/code-trace.md`
 - System diagram: `docs/system-diagram.md`
 - Prompting log: `docs/prompting-log.md`
 

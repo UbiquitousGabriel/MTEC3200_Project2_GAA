@@ -11,7 +11,7 @@ flowchart TB
     ST["src/lib/store.tsx — AppProvider + useApp()<br/>1. validate the input<br/>2. build the next AppData<br/>3. commit(): save first, then update state"]
     AU["src/lib/auth.ts<br/>SHA-256 password hash<br/>(expo-crypto)"]
     SG["src/lib/storage.ts<br/>loadData · saveData · resetData"]
-    SD["src/lib/seed.ts<br/>5 demo neighbors + requests<br/>one auto-reply each"]
+    SD["src/lib/sample-data.ts<br/>5 demo neighbors + requests<br/>one auto-reply each"]
     AS[("AsyncStorage on the phone<br/>key heretohelp:data:v1<br/>one JSON value: users, requests,<br/>threads, reports, passed, blocked")]
   end
   Screens -- "tap → action: signUp · signIn · createRequest · passRequest<br/>offerHelp · sendMessage · setBuddy · reportUser · markDone" --> ST

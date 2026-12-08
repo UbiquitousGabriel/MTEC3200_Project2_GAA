@@ -14,7 +14,7 @@ Source: `system-diagram.mmd` (Mermaid). If the code structure changes, edit that
 | Store | `src/lib/store.tsx` | One `AppProvider` holds all data. Screens call its actions through `useApp()`. |
 | Storage | `src/lib/storage.ts` | Reads and writes one JSON value in AsyncStorage |
 | Auth | `src/lib/auth.ts` | Hashes passwords (SHA-256), checks emails, makes ids |
-| Seed data | `src/lib/seed.ts` | Demo neighbors and their requests on first launch |
+| Sample data | `src/lib/sample-data.ts` | Demo neighbors and their requests, saved on first launch |
 | Types | `src/lib/types.ts` | The shape of users, requests, threads, reports |
 
 ## Trace one tap: "I can help"

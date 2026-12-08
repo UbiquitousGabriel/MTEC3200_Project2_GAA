@@ -4,6 +4,32 @@ Running log of code and design changes, newest first. The AI agent adds an entry
 
 ---
 
+## 2026-12-08 — New brand art, context files to the class templates, database schema, code trace
+
+**What changed**
+- **Brand art.** Replaced the low-resolution art cut from the brand board with the new asset set (`assets/brand/`, list in `docs/brand/README.md`):
+  - new app icon, Android icon, splash and favicon (`app.json`)
+  - new Buddy poses on Sign in, Create account and every empty state
+  - the fist-bump scene on Welcome and the brownstones on Me
+  - a sticker for each kind of help on request cards and the Ask form chips (`categoryArt` in `src/components/ui.tsx`; `Chip` takes an optional `image`)
+  - sticker icons replace the round Ionicons on Welcome's "How it works"
+- **Sample data.** Renamed `src/lib/seed.ts` to `src/lib/sample-data.ts` (the name the class uses) and added one finished request (`req-demo-6`, status `done`) next to the open ones. It is saved to AsyncStorage on first launch. After that, screens only read saved data.
+- **Context files.** Added the class templates (`docs/PRD-template.md`, `docs/AGENTS-template.md`). Rewrote `PRD.md` and `AGENTS.md` section by section to match them, including screens, milestones and native-only rules. Research fields in the PRD wait for `docs/synthesis.md`.
+- **Class 13.** Added `DATABASE-SCHEMA.md`: each table, column, type and whether it's required, the sample rows, and the review checklist.
+- **Class 12.** Added `docs/code-trace.md`: the AI's step-by-step trace of "I can help" with file and line numbers, and space for Gabriel's own-words version and questions.
+- Updated `README.md` and the system diagram for the rename.
+
+**Files:** `app.json`, `assets/brand/*`, `src/components/ui.tsx`, `src/components/RequestCard.tsx`, `src/app/welcome.tsx`, `sign-in.tsx`, `sign-up.tsx`, `(tabs)/ask.tsx`, `(tabs)/near-you.tsx`, `(tabs)/requests.tsx`, `(tabs)/messages.tsx`, `chat/[id].tsx`, `src/lib/sample-data.ts`, `storage.ts`, `store.tsx`, `PRD.md`, `AGENTS.md`, `DATABASE-SCHEMA.md`, `README.md`, `docs/*`
+
+**How it was checked:** typecheck and lint pass; Android, iOS and web exports build; the browser end-to-end test of the core flow passes. Saving after a restart is covered by the e2e reload step.
+
+**Next (Gabriel):**
+- write the code trace in your own words
+- fill in synthesis, then the PRD Problem and Research sections
+- screen-record every screen in Expo Go, including data still there after a restart
+
+---
+
 ## 2026-12-01 — MVP build
 
 **What changed**
@@ -15,7 +41,7 @@ Running log of code and design changes, newest first. The AI agent adds an entry
   - bring a buddy and report/block
 - Data is saved on the phone with AsyncStorage: `src/lib/storage.ts`, with every change going through `src/lib/store.tsx`.
 - Passwords are stored as SHA-256 hashes (`expo-crypto`).
-- Demo neighbors are seeded on first launch (`src/lib/seed.ts`) so the map isn't empty during testing.
+- Demo neighbors are seeded on first launch (`src/lib/seed.ts`, renamed to `sample-data.ts` on 2026-12-08) so the map isn't empty during testing.
 - Brand from `docs/brand/`:
   - tokens in `src/constants/theme.ts`
   - shared components in `src/components/`
