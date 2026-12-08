@@ -20,7 +20,7 @@ People have more free time than they realize, but often struggle to find meaning
 ## What it does
 
 - **Create an account** (Supabase Auth) and sign in or out, from any phone or browser
-- **Near You:** an illustrated neighborhood map with a heart pin for each open request
+- **Near You:** a live street map (OpenStreetMap, free and open source) with a heart pin for each open request, blurred to about a block
 - **Requests:** one card at a time. Pass, or tap the heart to offer help
 - **Ask for a hand:** post what you need, when, and the general area
 - **Messages:** a chat opens with the person you're helping

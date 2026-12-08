@@ -4,6 +4,31 @@ Running log of code and design changes, newest first. The AI agent adds an entry
 
 ---
 
+## 2026-12-08 — Live map (free and open source)
+
+**What changed**
+- **Near You is now a real street map:** OpenStreetMap streets drawn with Leaflet, both free and open source with no API key or account.
+  - `src/lib/map-html.ts`: the map page, with heart pins in the brand style and a "you are here" dot.
+  - `src/components/LiveMap.tsx` shows it in a WebView on phones; `LiveMap.web.tsx` shows it in an iframe on the web.
+  - Pin taps come back to the app and select the request in the card.
+- Chose OpenStreetMap over Google Maps, which needs a Google Cloud billing account (class rule: no features that need a paid developer account). Gabriel asked for free and open source.
+- **Real locations:** `src/lib/location.ts` (with `expo-location`).
+  - Your position centers the map and is never saved.
+  - A new request's pin goes where you are, or else at the area you typed (found with OpenStreetMap's free Nominatim search).
+  - Pins are always blurred to about a block.
+  - If neither works, the Ask form says so.
+- **Database:** `requests.map_x` and `map_y` became `lat` and `lng` (`supabase/migrations/2026-12-08-live-map.sql`, already run on the live project; `schema.sql` and `seed.sql` updated). The demo requests now sit on real Bed-Stuy, Clinton Hill and Fort Greene streets.
+- **New dependencies:** `react-native-webview` and `expo-location`, both included in Expo Go. Added the location permission text in `app.json`.
+- Docs updated: `DATABASE-SCHEMA.md`, `PRD.md`, `AGENTS.md`, `README.md`, the system diagram and `docs/code-trace.md` (line numbers).
+
+**How it was checked**
+- typecheck and lint pass; the web build bundles.
+- A Playwright check of the web build, with fake Supabase data and a fake location: all 6 pins and the "you are here" dot draw, tapping a pin selects it in the card, and posting a request saves a blurred spot about 200 m from the fake location.
+- The live database shows real coordinates on all 6 requests.
+- Gabriel to check the map on his phone in Expo Go and on the live link.
+
+---
+
 ## 2026-12-08 — Fixes from Gabriel's first test of the live app
 
 **What changed**

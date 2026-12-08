@@ -91,7 +91,7 @@ One entry per screen, based on `docs/wireframes.jpg` (revised after the prototyp
 
 - **User type:** any signed-in neighbor
 - **Purpose:** see who nearby needs a hand, by general area
-- **Elements:** illustrated neighborhood map, heart pins (teal for my own), "you are here" dot, preview card with name, title, time and area, Details and I can help buttons, tab bar
+- **Elements:** live street map (OpenStreetMap), heart pins blurred to about a block (teal for my own), "you are here" dot, preview card with name, title, time and area, Details and I can help buttons, tab bar
 - **Main action:** I can help
 - **Leads to:** Chat (or Request details)
 
@@ -171,7 +171,7 @@ One entry per screen, based on `docs/wireframes.jpg` (revised after the prototyp
 What the app stores. Everything is saved online in Supabase, so everyone sees the same requests. Full field list in `DATABASE-SCHEMA.md`.
 
 - **User (profile):** first name, neighborhood, created date, demo or not. Email and password are handled by Supabase Auth and never shown to others
-- **Request:** who asked, title, details, category, when (now, today, this week), general area, map position, status (open, matched, done), helper
+- **Request:** who asked, title, details, category, when (now, today, this week), general area, map location (latitude and longitude, blurred to about a block), status (open, matched, done), helper
 - **Chat (thread):** which request, the asker and the helper
 - **Buddy:** for each chat, the trusted person each side told about the meet-up
 - **Message:** who sent it, text, time
@@ -184,7 +184,8 @@ What the app stores. Everything is saved online in Supabase, so everyone sees th
 - Shared data: Supabase (online Postgres database and Supabase Auth for accounts), because askers and helpers are different people on different phones. Tables and rules: `supabase/schema.sql`.
 - The Supabase URL and public key live in `.env.local` (and in Vercel's environment variables), never in the code.
 - The same code also runs as a website (Expo for web), deployed on Vercel, so anyone can open it from a link.
-- Only libraries that work in Expo Go (`@supabase/supabase-js` and `react-native-url-polyfill` are plain JavaScript).
+- Live map: free and open source, no API key. OpenStreetMap streets drawn with Leaflet, inside a WebView (`react-native-webview`) on phones and an iframe on the web. Location comes from `expo-location`; typed areas are found with OpenStreetMap's free Nominatim search.
+- Only libraries that work in Expo Go (`@supabase/supabase-js`, `react-native-url-polyfill`, `react-native-webview` and `expo-location`).
 
 ## Success criteria
 
@@ -245,7 +246,7 @@ What the app stores. Everything is saved online in Supabase, so everyone sees th
 - Risk: the app needs the internet. Without it, it shows "Couldn't reach HereToHelp" and nothing is saved.
 - Risk: messages arrive by checking every 5 seconds, not instantly.
 - Risk: demo requests are shared, so once one tester helps Rosa, nobody else sees her request. Run `supabase/seed.sql` again to reset them before a test.
-- Risk: the map is an illustration, not GPS. Pins show a general area, never an address.
+- Risk: pins are real locations, so they are blurred to about a block, and your own live location is never saved. OpenStreetMap's free tile and search servers are for light use, which fits a class project but not a large launch.
 - Risk: reports are stored and block the person, but nobody reviews them yet.
 
 ## Open questions

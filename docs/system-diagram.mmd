@@ -12,6 +12,7 @@ flowchart TB
     DB["src/lib/database.ts<br/>fetchAll(): read the tables,<br/>turn rows into types.ts shapes"]
     SB["src/lib/supabase.ts<br/>the connection (URL + key from .env.local)"]
     AS[("AsyncStorage / localStorage<br/>keeps you signed in")]
+    MAP["src/components/LiveMap(.web).tsx<br/>map page: src/lib/map-html.ts (Leaflet)<br/>location: src/lib/location.ts (expo-location)"]
   end
   subgraph Cloud["Supabase (online)"]
     direction TB
@@ -30,3 +31,6 @@ flowchart TB
   SB <-- "insert · update · delete · select · rpc" --> PG
   PG --- FN
   AUTH -- "new account" --> FN
+  OSM[("OpenStreetMap<br/>free street tiles + Nominatim search")]
+  Screens -.- MAP
+  MAP <-- "tiles · place search" --> OSM

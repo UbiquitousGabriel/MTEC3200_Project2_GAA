@@ -17,6 +17,7 @@ Read `PRD.md` before starting any task.
 - No component library. Shared components are in `src/components/ui.tsx`, styled with the tokens in `src/constants/theme.ts`
 - Data storage: Supabase (`@supabase/supabase-js`): an online database plus Supabase Auth for accounts. Tables are listed in `DATABASE-SCHEMA.md`; the SQL is in `supabase/`. AsyncStorage only keeps the sign-in session on the phone
 - Also runs on the web (Expo for web), deployed on Vercel from the `main` branch
+- Live map: OpenStreetMap + Leaflet (free, open source, no API key) in `src/components/LiveMap.tsx` (WebView) and `LiveMap.web.tsx` (iframe); the map page is `src/lib/map-html.ts`. Location: `expo-location` (`src/lib/location.ts`)
 - Fonts: Baloo 2, Nunito and Kalam (`@expo-google-fonts`). Icons: Ionicons (`@expo/vector-icons`)
 
 ## Commands

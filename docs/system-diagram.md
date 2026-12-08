@@ -16,6 +16,8 @@ Source: `system-diagram.mmd` (Mermaid). If the code structure changes, edit that
 | Connection | `src/lib/supabase.ts` | Connects to Supabase with the URL and key from `.env.local`; keeps the sign-in session in AsyncStorage |
 | Database | `supabase/schema.sql` | Tables, row level security, `offer_help()`, `demo_reply()` and the new-account trigger |
 | Sample data | `supabase/seed.sql` | Demo neighbors and their requests |
+| Live map | `src/components/LiveMap.tsx`, `LiveMap.web.tsx`, `src/lib/map-html.ts` | OpenStreetMap streets drawn with Leaflet (free, open source, no key), in a WebView on phones and an iframe on the web |
+| Location | `src/lib/location.ts` | Your position (never saved), blurring pins to about a block, finding typed areas with Nominatim |
 | Types | `src/lib/types.ts` | The shape of users, requests, threads, reports |
 
 ## Trace one tap: "I can help"

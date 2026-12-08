@@ -64,7 +64,7 @@ export default function Ask() {
       </View>
 
       <Field label="General area (optional)" value={area} onChangeText={setArea} placeholder={`e.g. Near Fulton St (default: ${currentUser?.neighborhood ?? 'your neighborhood'})`} />
-      <Body muted size={13}>Only the general area is shown. Never put your exact address here; share it in chat once you trust the helper.</Body>
+      <Body muted size={13}>Your pin goes near where you are now (or the area you type), blurred to about a block. Never put your exact address here; share it in chat once you trust the helper.</Body>
 
       {error ? <ErrorBanner message={error} /> : null}
       <Button label="Post request" onPress={submit} loading={saving} />
