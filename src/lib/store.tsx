@@ -2,6 +2,7 @@ import type { Session } from '@supabase/supabase-js';
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 
 import { isValidEmail } from './auth';
+import { requestSpot } from './location';
 import { emptyData, fetchAll } from './database';
 import { isConfigured, supabase } from './supabase';
 import type { AppData, Category, HelpRequest, Thread, User, When } from './types';
@@ -208,6 +209,10 @@ export function AppProvider({ children }: { children: ReactNode }) {
     if (title.length < 5) return fail('Describe what you need in a few more words.');
     if (title.length > 80) return fail('Keep the title under 80 characters. Put the rest in details.');
     if (!form.when) return fail('Pick when you need help.');
+    const area = form.area.trim() || user.neighborhood;
+    // Where the pin goes: your location if you allow it, otherwise the area you typed. Blurred to about a block.
+    const spot = await requestSpot(area, user.neighborhood);
+    if (!spot) return fail('We couldn’t find that area on the map. Allow location, or type a street or place in “General area”.');
     let newId = '';
     const saved = await save(async () => {
       const res = await supabase
@@ -218,10 +223,9 @@ export function AppProvider({ children }: { children: ReactNode }) {
           details: form.details.trim(),
           category: form.category,
           when_needed: form.when,
-          area: form.area.trim() || user.neighborhood,
-          // A spot on the illustrated map, kept away from the edges.
-          map_x: 0.15 + Math.random() * 0.7,
-          map_y: 0.25 + Math.random() * 0.45,
+          area,
+          lat: spot.lat,
+          lng: spot.lng,
         })
         .select('id')
         .single();

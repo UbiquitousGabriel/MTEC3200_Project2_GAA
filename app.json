@@ -27,6 +27,12 @@
           "image": "./assets/brand/splash-icon.png",
           "imageWidth": 140
         }
+      ],
+      [
+        "expo-location",
+        {
+          "locationWhenInUsePermission": "HereToHelp uses your location to center the map and place your requests near you. Pins only show the general block, never your address."
+        }
       ]
     ],
     "experiments": {

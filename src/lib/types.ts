@@ -24,9 +24,9 @@ export type HelpRequest = {
   category: Category;
   when: When;
   area: string; // general area only, never an exact address
-  /** Position on the illustrated neighborhood map, 0–1 on each axis. */
-  mapX: number;
-  mapY: number;
+  /** Where the pin goes on the map: latitude and longitude, blurred to about a block (src/lib/location.ts). */
+  lat: number;
+  lng: number;
   status: RequestStatus;
   helperId?: string;
   createdAt: number;

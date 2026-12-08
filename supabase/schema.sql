@@ -24,8 +24,8 @@ create table public.requests (
   category text not null check (category in ('Errands', 'Moving', 'Tech', 'Pets', 'Rides', 'Other')),
   when_needed text not null check (when_needed in ('Now', 'Today', 'This week')),
   area text not null,                   -- general area only, never an exact address
-  map_x real not null,                  -- pin position on the illustrated map, 0 to 1
-  map_y real not null,
+  lat double precision not null check (lat between -90 and 90),     -- pin on the map, blurred to about a block
+  lng double precision not null check (lng between -180 and 180),
   status text not null default 'open' check (status in ('open', 'matched', 'done')),
   helper_id uuid references public.profiles (id) on delete set null,
   created_at timestamptz not null default now()
