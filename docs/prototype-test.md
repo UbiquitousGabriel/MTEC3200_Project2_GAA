@@ -112,15 +112,15 @@ No urgent or high issues are open.
 
 ## Participant 1
 
-- **Code and date:** P_ · YYYY-MM-DD
-- **Who they are:** [general description, no name] · **Inside / outside my circle:**
-- **Consent given:** Yes / No
-- **Where they paused:**
-- **Where they tapped the wrong thing:**
-- **What they said out loud (their words):**
-- **Completed the task?** Yes, without help / Yes, with a hint / No (where they stopped)
-- **“What did you expect to happen?”**
-- **“What was confusing?”**
+- **Code and date:** T1 · 2026-12-08
+- **Who they are:** classmate · **Inside / outside my circle:** [confirm]
+- **Consent given:** [confirm]
+- **Where they paused:** typing a message, because they couldn't see the text box
+- **Where they tapped the wrong thing:** [not recorded]
+- **What they said (from their GitHub issues):** “Text bar doesn't go up when typing. Cant see what you are typing.” · “The icon on the map is tilted to the left.”
+- **Completed the task?** [confirm]
+- **“What did you expect to happen?”** The text box would move up above the keyboard
+- **“What was confusing?”** Not being able to see what they were typing; the tilted map pins looked broken
 
 ## Participant 2
 
@@ -138,4 +138,5 @@ No urgent or high issues are open.
 
 | What I observed (who) | Change | Screen | Commit |
 |---|---|---|---|
-| | | | |
+| T1 couldn't see the text box while typing (Issue #2) | The screen now lifts above the keyboard | Chat, Post a request | b075131 |
+| T1 saw the map pins tilted (Issue #1) | Hearts turned upright | Map | b075131 |
