@@ -70,7 +70,11 @@ export default function RequestDetail() {
           {myThread ? (
             <Button label="Open chat" icon="chatbubble-outline" onPress={() => router.push(`/chat/${myThread.id}`)} />
           ) : request.status === 'open' ? (
-            <Button label="I can help" icon="heart" onPress={() => run(() => offerHelp(request.id), (threadId) => router.replace(`/chat/${threadId as string}`))} loading={busy} />
+            <>
+              <Button label="I can help" icon="heart" onPress={() => run(() => offerHelp(request.id), (threadId) => router.replace(`/chat/${threadId as string}`))} loading={busy} />
+              {/* Added after testing (T2): say where the conversation happens before they tap. */}
+              <Body muted size={13}>This opens a private chat with {getUser(request.ownerId)?.name ?? 'them'}. Only the two of you can see it.</Body>
+            </>
           ) : (
             <Body muted>Someone else is already helping with this one.</Body>
           )}

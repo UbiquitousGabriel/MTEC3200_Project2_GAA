@@ -11,18 +11,18 @@ Every deliverable from the Project 2 brief and the Class 8–14 assignments (Not
 | Stakeholder map | 8 | `docs/stakeholder_map.png` | ✅ |
 | Recruiting script and consent statement | 8 | `docs/recruiting_script.md` | ✅ |
 | Interview script | 8 | `docs/interview_script.md` | ✅ |
-| **5 interviews, at least 3 outside my circle**, one file each, named by code and date, with "Consent given" and the date at the top | 8–9 | `docs/P1_YYYY-MM-DD.md` … `docs/P5_YYYY-MM-DD.md` (use `docs/interview_template.md`) | ✍️ none in the repo yet |
+| **5 interviews, at least 3 outside my circle**, one file each, named by code and date, with "Consent given" and the date at the top | 8–9 | `docs/P1_2026-12-15.md` … `docs/P4_2026-12-15.md` | ⚠️ 4 of 5 done (3 outside circle ✅). Need P5; confirm consent for P1 and P3 |
 | Storyboard feedback from 2 participants | 10 | `docs/storyboard-feedback.md` (template: `docs/storyboard-feedback-template.md`) | ✍️ |
-| Participant testing of the working app with 2 participants | 14 | `docs/prototype-test.md`, Round 3 | ✍️ section ready to fill |
+| Participant testing of the working app with 2 participants | 14 | `docs/prototype-test.md`, Round 3 | ✅ T1 and T2, with changes made (confirm T1's consent) |
 
 ## Problem definition (10 pts)
 
 | Deliverable | Class | File | Status |
 |---|---|---|---|
-| Affinity wall (15+ notes, grouped, each group named as an “I” statement) | 9 | `docs/affinity-wall.png` | ✍️ |
-| Journey map (one participant’s real story, lowest point marked) | 9 | `docs/journey-map.png` | ✍️ |
-| Synthesis paragraph, problem statement (supported by 3+ participants, no solution named), HMW, surprises | 9 | `docs/synthesis.md` | ✍️ template ready |
-| Comparative analysis: 3 products and one system diagram | 9 | `docs/comparative-analysis.md` | ⚠️ products and diagram done; the “doesn’t fit participants” column needs interview evidence |
+| Affinity wall (15+ notes, grouped, each group named as an “I” statement) | 9 | `docs/affinity-wall.png` | ✅ |
+| Journey map (one participant’s real story, lowest point marked) | 9 | `docs/journey-map.png` | ✅ (P2) |
+| Synthesis paragraph, problem statement (supported by 3+ participants, no solution named), HMW, surprises | 9 | `docs/synthesis.md` | ✅ (add P5 when done) |
+| Comparative analysis: 3 products and one system diagram | 9 | `docs/comparative-analysis.md` | ✅ |
 
 ## Design (15 pts)
 

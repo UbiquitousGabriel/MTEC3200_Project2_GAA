@@ -119,20 +119,21 @@ No urgent or high issues are open.
 - **Where they tapped the wrong thing:** [not recorded]
 - **What they said (from their GitHub issues):** “Text bar doesn't go up when typing. Cant see what you are typing.” · “The icon on the map is tilted to the left.”
 - **Completed the task?** [confirm]
+- **“What would make you actually use this?”** “If I needed help.”
 - **“What did you expect to happen?”** The text box would move up above the keyboard
 - **“What was confusing?”** Not being able to see what they were typing; the tilted map pins looked broken
 
 ## Participant 2
 
-- **Code and date:** P_ · YYYY-MM-DD
-- **Who they are:** [general description, no name] · **Inside / outside my circle:**
-- **Consent given:** Yes / No
-- **Where they paused:**
-- **Where they tapped the wrong thing:**
-- **What they said out loud (their words):**
-- **Completed the task?** Yes, without help / Yes, with a hint / No (where they stopped)
-- **“What did you expect to happen?”**
-- **“What was confusing?”**
+- **Code and date:** T2 (same person as interview P4) · 2026-12-15
+- **Who they are:** classmate · **Inside / outside my circle:** outside (“barely know him”)
+- **Consent given:** Yes (typed on the form)
+- **Where they paused:** after posting: “I paused for a second on the post confirmation screen trying to figure out where my request went until I refreshed the feed.”
+- **Where they tapped the wrong thing:** none reported
+- **What they said (their words):** “It went smoothly for the most part”
+- **Completed the task?** Yes: “I completed the task and posted the request.”
+- **“What was confusing?”** “it wasn't immediately obvious whether offering help meant replying publicly or sending a private message. Clarifying how communication happens after accepting a request would make it clearer.”
+- **“What would make you actually use this?”** “clear safety verification badges or mutual contact indicators so you feel secure connecting with local neighbors for quick tasks.”
 
 ## The change I made, and why
 
@@ -140,3 +141,6 @@ No urgent or high issues are open.
 |---|---|---|---|
 | T1 couldn't see the text box while typing (Issue #2) | The screen now lifts above the keyboard | Chat, Post a request | b075131 |
 | T1 saw the map pins tilted (Issue #1) | Hearts turned upright | Map | b075131 |
+| T2 couldn't tell if offering help was public or private | Under “I can help”: “This opens a private chat with [name]. Only the two of you can see it.” | Request details (`src/app/request/[id].tsx`) | this commit |
+
+**Next, from testing (not built yet):** show a clear “Your request is posted” message with where to find it (T2), and add verification badges for trust (T2; matches P2's and P4's interview answers about trust).

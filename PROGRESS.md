@@ -4,6 +4,17 @@ Running log of code and design changes, newest first. The AI agent adds an entry
 
 ---
 
+## 2026-12-15 — Research from the interview forms
+
+- Added interviews `docs/P1_2026-12-15.md` … `P4` from classmates' written forms (P2–P4 outside my circle).
+- Added `docs/affinity-wall.png`, `docs/journey-map.png` (P2's story) and filled `docs/synthesis.md`.
+- Filled the participant column of `docs/comparative-analysis.md`.
+- `docs/prototype-test.md` Round 3: T1 (Issues #1, #2) and T2.
+- Added `docs/storyboard.png`.
+- **Code change from testing (T2):** `src/app/request/[id].tsx` now says under “I can help” that it opens a private chat only the two of you can see.
+
+---
+
 ## 2026-12-15 — Final submission pass (Class 14 and the Project 2 brief)
 
 **What changed**
