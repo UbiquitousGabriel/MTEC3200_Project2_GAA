@@ -13,12 +13,20 @@ What I asked the AI (Claude), what came back, and what I changed. **The "What I 
 | 2026-11-17 | Here's my HereToHelp brand board: build the visual language and redo everything | Brand guide, 8 redesigned screens, asset prompt guide | Chose the name Buddy (suggested), fonts Baloo 2 / Nunito / Kalam | |
 | 2026-11-17 | Create the app (Step 1 slide) | Expo app in the repo root, README merged, pushed | Ran it on my computer with `start-app.bat` | |
 | 2026-12-01 | Finish this project, no blunders | The full MVP app (see `PROGRESS.md`), `PRD.md`, `AGENTS.md` rules, `.github/skills/`, system diagram with a traced tap, platform decision, templates for synthesis, storyboard feedback and usability tests | Must still do myself: interviews, synthesis, storyboard feedback, usability tests, phone check, demo video, Expo link, reflection | |
+| 2026-12-08 | Make the app per the Notion and Miro rules (Classes 11–13), with my new asset pack | New icon, splash, Buddy poses and category stickers in the app; `PRD.md` and `AGENTS.md` rewritten to the class templates; `DATABASE-SCHEMA.md`; `docs/code-trace.md` | | |
+| 2026-12-08 | Finalize it with Supabase and a link I can just open | Accounts and data moved to Supabase (`supabase/`), website on Vercel at heretohelp.vercel.app | Signed in to Supabase and Vercel myself; tested sign-up on the live link | |
+| 2026-12-08 | Map doesn't work, text box doesn't move up, hearts are sideways (my bug-bash notes) | Pins moved out from under the card, hearts upright, screen lifts above the keyboard | Filed as GitHub Issues #1 and #2 | |
+| 2026-12-08 | Make the map live, free and open source | Real street map with OpenStreetMap + Leaflet; pins blurred to about a block | | |
+| 2026-12-08 | Make the final presentation slides, then an investor pitch deck | Two slide decks in the HereToHelp style, with blanks for research numbers and quotes | Must fill in the numbers and quotes from my interviews | |
+| 2026-12-15 | Upload all files per the class Notion and every Miro assignment | Closed Issues #1 and #2; `docs/prototype-test.md` rounds 2 and 3; `docs/comparative-analysis.md`; `docs/SUBMISSION-CHECKLIST.md` | | |
 
 ## Notes for the code defense
 - The data flow is in `docs/system-diagram.md`, including a step-by-step trace of "I can help."
 - Things to be able to explain without AI:
-  - why `commit()` saves before updating state
-  - how passwords are hashed
-  - why accounts only live on one phone
-  - what the demo neighbors are
+  - how a tap reaches the database: screen → `useApp()` action in `src/lib/store.tsx` → `save()` → Supabase → reload (`docs/code-trace.md`)
+  - what row level security does, and why `offer_help()` runs inside the database
+  - how sign-up works (Supabase Auth; a trigger makes the profile) and why passwords never reach my tables
+  - why the app checks for new data every 5 seconds
+  - how the map gets its pins (`LiveMap` + `map-html.ts`) and why locations are blurred
+  - what the demo neighbors are (`supabase/seed.sql`)
   - how Expo Router turns files into screens

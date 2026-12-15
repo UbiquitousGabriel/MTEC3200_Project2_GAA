@@ -1,5 +1,14 @@
 # Prototype Test
 
+This file has three rounds, in the order the class did them:
+1. **Paper prototype test** (Class 11): wireframes, one classmate.
+2. **Bug bash** (Class 14): classmates tried to break the working app; bugs filed as GitHub Issues.
+3. **Participant testing** (Class 14, before Class 15): the working app with 2 participants.
+
+---
+
+# Round 1: Paper prototype test (Class 11)
+
 **Prototype:** low-fidelity wireframes (`docs/wireframe-slides.html` / `docs/wireframes/`)
 **Core flow tested:** a helper finds a nearby request, offers help, and contacts the person who asked
 **Date:** YYYY-MM-DD · **Tester:** [code, e.g. T1 — classmate] · **Facilitator:** Gabriel A. Aguilar
@@ -67,5 +76,66 @@ _Paraphrased from the session — replace with their exact words if you wrote th
 | What happened | Change to the design | Screen | Status |
 |---|---|---|---|
 | Tester called the "I need help" / "I can help" choice a false choice: both went to the same sign-up | Removed the two role buttons. Landing now has one action (Get started) and a short, non-clickable "How it works" list (ask, help, meet up safely). Everyone gets the same account and can both ask and help. | 1 · Landing | ✅ Done — `docs/wireframes/01-landing.png` |
-| Tester found the look ugly and didn't connect with the circles | Revisit the visual direction before hi-fi: test circles as an accent (map, avatars, action buttons) instead of on every element, and get a second opinion from another tester | Visual design (all screens) | To do |
-| Tester said it needs more character | Explore a personality for the brand — e.g. a real app name, an illustration style or mascot, warmer copy, a less generic palette — and compare 2–3 directions with testers | Visual design / brand | To do |
+| Tester found the look ugly and didn't connect with the circles | Dropped the circle-everything look. New visual direction: sticker-style cards with navy outlines on a warm cream background (`docs/brand/README.md`) | Visual design (all screens) | ✅ Done (Dec 2026) |
+| Tester said it needs more character | Named the app **HereToHelp**, added the mascot **Buddy**, illustrated scenes, category stickers and warmer copy (`docs/brand/`, `assets/brand/`) | Visual design / brand | ✅ Done (Dec 2026) |
+
+---
+
+# Round 2: Bug bash (Class 14, Dec 8)
+
+Classmates used the working app and tried to break it (empty input, long input, reload, back button, no data, second device, small screen). Each bug was filed as a GitHub Issue in this repo.
+
+| Issue | What went wrong | Priority | Fix | Status |
+|---|---|---|---|---|
+| [#2 Text bar](https://github.com/UbiquitousGabriel/MTEC3200_Project2_GAA/issues/2) | The text box didn't move up when typing, so you couldn't see what you typed | **High** (a person gets stuck) | The screen now lifts above the keyboard in Expo Go on Android and iPhone, and on the web link (`src/lib/fit-to-keyboard.ts`). Commit `b075131` | ✅ Closed |
+| [#1 Map Icon Tilted to Left](https://github.com/UbiquitousGabriel/MTEC3200_Project2_GAA/issues/1) | The heart on each map pin was sideways | Low (looks wrong, flow still works) | The heart now turns back against the pin's 45° tilt. Commit `b075131` | ✅ Closed |
+
+Also found while fixing: about half the map pins sat under the request card and couldn't be tapped. Fixed in the same commit, and the map later became a live OpenStreetMap (`66a8098`).
+
+No urgent or high issues are open.
+
+---
+
+# Round 3: Participant testing of the working app (Class 14)
+
+> **Fill this in after testing with 2 participants before Class 15.** Practice tests with classmates don't count toward the 2. Record each person's own words. Use codes (P1, P2 …), never full names.
+
+## Updated test task (matches the screens that were built)
+
+> You have a free hour this afternoon and want to use it to help someone in your neighborhood. Make an account, find someone close by who needs a hand today, and let them know you’re on your way.
+
+**Done when:** the participant has sent a message to the person they chose to help.
+
+**Setup:** open https://heretohelp.vercel.app on the participant’s phone (or Expo Go with `npx expo start --tunnel`). Demo neighbors give the map sample requests. Run `supabase/seed.sql` again first, so every demo request is open.
+
+**Say first:** “We are testing the app, not you. Please think out loud. I can’t help during the test.” Then read the task, hand over the phone, watch, and stay quiet. Stop when they finish or are stuck for one minute. Then ask: “What did you expect to happen?” and “What was confusing?” Any bug they hit becomes a new GitHub Issue.
+
+## Participant 1
+
+- **Code and date:** P_ · YYYY-MM-DD
+- **Who they are:** [general description, no name] · **Inside / outside my circle:**
+- **Consent given:** Yes / No
+- **Where they paused:**
+- **Where they tapped the wrong thing:**
+- **What they said out loud (their words):**
+- **Completed the task?** Yes, without help / Yes, with a hint / No (where they stopped)
+- **“What did you expect to happen?”**
+- **“What was confusing?”**
+
+## Participant 2
+
+- **Code and date:** P_ · YYYY-MM-DD
+- **Who they are:** [general description, no name] · **Inside / outside my circle:**
+- **Consent given:** Yes / No
+- **Where they paused:**
+- **Where they tapped the wrong thing:**
+- **What they said out loud (their words):**
+- **Completed the task?** Yes, without help / Yes, with a hint / No (where they stopped)
+- **“What did you expect to happen?”**
+- **“What was confusing?”**
+
+## The change I made, and why
+
+| What I observed (who) | Change | Screen | Commit |
+|---|---|---|---|
+| | | | |

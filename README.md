@@ -2,8 +2,10 @@
 # HereToHelp
 
 **Live app:** https://heretohelp.vercel.app (opens on any phone or computer; Supabase keeps the data)
-**Expo link:** _[optional: see "Share a link" below]_
-**Demo video:** _[add the screen recording link before final class]_
+**Screen recording (Expo Go):** _[add the link to your phone recording of every screen before final class]_
+**Expo Go:** run it from this repo with `npx expo start --tunnel` (see How to run)
+
+Submission checklist: [`docs/SUBMISSION-CHECKLIST.md`](docs/SUBMISSION-CHECKLIST.md)
 
 A volunteering app that connects people who need a hand with everyday things to neighbors nearby who are willing to help.
 

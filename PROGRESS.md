@@ -4,6 +4,32 @@ Running log of code and design changes, newest first. The AI agent adds an entry
 
 ---
 
+## 2026-12-15 — Final submission pass (Class 14 and the Project 2 brief)
+
+**What changed**
+- Read every Project 2 assignment: the Notion pages and Miro decks for Classes 8–14, and the Project 2 brief.
+- **Bug bash:** closed GitHub Issues #1 (tilted map hearts) and #2 (text box hidden by the keyboard). Both were fixed in `b075131`; each issue has a comment saying how.
+- `docs/prototype-test.md` now has three rounds:
+  - Round 1: the paper prototype test. Its two "To do" brand rows are marked done, because they led to the HereToHelp brand and Buddy.
+  - Round 2: the bug bash, with priorities and fixes.
+  - Round 3: participant testing of the working app, with an updated test task and a template for 2 participants.
+- Added `docs/comparative-analysis.md`: three products and a system diagram, from the Class 9 template. The "doesn't fit participants" column waits for interview evidence.
+- Added `docs/SUBMISSION-CHECKLIST.md`: every deliverable, its file, and whether it's done or needs Gabriel.
+- README links the checklist and has a line for the Expo Go screen recording.
+
+**No code changed.**
+
+**Still needed from Gabriel** (research and recordings can't be made up):
+- interview files P1–P5
+- affinity wall, journey map and synthesis
+- storyboard and storyboard feedback
+- 2 participant tests
+- an Expo Go screenshot and screen recording
+- the code trace in his own words
+- the reflection
+
+---
+
 ## 2026-12-08 — Live map (free and open source)
 
 **What changed**
