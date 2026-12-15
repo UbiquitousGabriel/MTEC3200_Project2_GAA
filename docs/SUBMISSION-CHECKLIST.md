@@ -28,7 +28,7 @@ Every deliverable from the Project 2 brief and the Class 8–14 assignments (Not
 
 | Deliverable | Class | File | Status |
 |---|---|---|---|
-| Storyboard (6 panels) | 10 | `docs/storyboard.png` | ✍️ |
+| Storyboard (6 panels) | 10 | `docs/storyboard.png` | ✅ (revise after storyboard feedback) |
 | MVP | 10 | `docs/mvp.md` | ✅ |
 | Platform decision | 10 | `docs/platform-decision.md` | ✅ |
 | Wireframes, revised after the prototype test | 11 | `docs/wireframes.jpg`, `docs/wireframes/` | ✅ |
