@@ -4,6 +4,13 @@ Running log of code and design changes, newest first. The AI agent adds an entry
 
 ---
 
+## 2026-12-16 — Third Research Journeys export: app feedback
+- Added `docs/app-feedback.md`: wireframe review and walkthrough from P7 (inside) and A1 (new, outside, no interview). The walkthrough is feedback, not an interview.
+- `docs/prototype-test.md`: Participant 3 (P7) recorded as **not completed**; they would not create the account the task needs. Not counted in the two completed tests.
+- `docs/synthesis.md`: short section on the new trust feedback. Interview counts unchanged (9 interviews, 3 outside).
+- `docs/SUBMISSION-CHECKLIST.md` and `README.md` updated to link the new file.
+- No app code changed. No dates or commits backdated.
+
 ## 2026-12-16 — New Research Journeys responses
 
 - Added interviews P6–P9 (P8 and P9 are outside my circle) and the first storyboard review (`docs/storyboard-feedback.md`, from P7).

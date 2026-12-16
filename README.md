@@ -20,7 +20,7 @@
 | **Comparative analysis** | [Comparative analysis](docs/comparative-analysis.md) |
 | **Design:** storyboard and feedback, MVP, platform decision | [Storyboard](docs/storyboard.png) · [Storyboard feedback](docs/storyboard-feedback.md) · [MVP](docs/mvp.md) · [Platform decision](docs/platform-decision.md) |
 | **Design:** wireframes and brand | [Wireframes](docs/wireframes.jpg) · [Wireframe slides](docs/wireframes/) · [Brand guide](docs/brand/) |
-| **Testing:** paper prototype, bug bash, working-app tests and the changes made | [Prototype and usability tests](docs/prototype-test.md) · [Issues #1, #2 (closed)](https://github.com/UbiquitousGabriel/MTEC3200_Project2_GAA/issues?q=is%3Aissue) |
+| **Testing:** paper prototype, bug bash, working-app tests and the changes made | [Prototype and usability tests](docs/prototype-test.md) · [App feedback](docs/app-feedback.md) · [Issues #1, #2 (closed)](https://github.com/UbiquitousGabriel/MTEC3200_Project2_GAA/issues?q=is%3Aissue) |
 | **Build:** context files and data | [PRD](PRD.md) · [AGENTS](AGENTS.md) · [PROGRESS](PROGRESS.md) · [Database schema](DATABASE-SCHEMA.md) · [`supabase/`](supabase/) · [`src/`](src/) |
 | **Technical understanding:** system diagram, code trace | [System diagram](docs/system-diagram.png) · [Code trace](docs/code-trace.md) · [Defense guide](docs/defense-guide.md) |
 | **Process:** prompting log | [Prompting log](docs/prompting-log.md) |

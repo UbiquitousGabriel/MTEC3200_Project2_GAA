@@ -67,6 +67,14 @@ From 9 interviews: `docs/P1_2026-12-15.md` … `docs/P4_2026-12-15.md` (written 
 - One storyboard reviewer would rather help a stranger they happen upon than respond through an app (P7).
 - Safety: P1–P4 never mentioned it, but it became a major point at my presentation (my own account), and P5, interviewed afterward, named feeling safe as the deciding factor. P7 raised it again about the storyboard.
 
+## Later app feedback (not counted as interviews)
+
+From the walkthrough and wireframe reviews in `docs/app-feedback.md`:
+- P7 (inside): "Feels very unsafe to make my needs publicly available to strangers." They would not create an account to try the app, and "would never use an app like this to request help."
+- A1 (outside, no interview): "anyone can join any neighborhood just by writing it down." A trust concern about how neighborhoods are claimed.
+
+These support Theme 2 (trust and safety). They come from two people, so treat them as signals, not findings. The interview counts above are unchanged.
+
 ## Problem statement
 
 People who need a small, everyday hand **need a low-pressure way to ask**, because **asking feels uncomfortable and they can't tell who is willing, free or safe.** At the same time, people who want to help have no easy way to find out who needs it. Supported by P1–P9. No solution named.

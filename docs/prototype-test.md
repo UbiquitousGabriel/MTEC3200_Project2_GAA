@@ -146,4 +146,13 @@ No urgent or high issues are open.
 | T1 saw the map pins tilted (Issue #1) | Hearts turned upright | Map | b075131 |
 | T2 couldn't tell if offering help was public or private | Under “I can help”: “This opens a private chat with [name]. Only the two of you can see it.” | Request details (`src/app/request/[id].tsx`) | this commit |
 
+## Participant 3: attempted, not completed
+
+- **Code and date:** P7 (P-B56E993B) · 2026-12-16
+- **Who they are:** immediate friend group or personal circle (**inside**)
+- **Task:** "Imagine you have a free hour and want to lend a hand." (wording from the usability form)
+- **Completed the task?** **No.** They stopped at account creation: "Can't do that without creating an account. Won't do that."
+- **What they said:** "Feels very unsafe to make my needs publicly available to strangers." · "Couldn't access the app."
+- **Counted?** No. This is not one of the two completed tests. Details and the rest of their feedback are in `docs/app-feedback.md`.
+
 **Next, from testing (not built yet):** show a clear “Your request is posted” message with where to find it (T2), and add verification badges for trust (T2; matches P2's and P4's interview answers about trust).
