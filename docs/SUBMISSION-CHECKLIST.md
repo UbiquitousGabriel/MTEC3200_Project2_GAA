@@ -1,80 +1,72 @@
-# Project 2 submission checklist
+# Project 2 submission index and status
 
-Every deliverable from the Project 2 brief and the Class 8–14 assignments (Notion and Miro), with where it lives in this repo. Due at the start of the final class.
+Every deliverable from the Project 2 brief and Classes 8–14, mapped to its evidence. Status checked **2026-12-16**.
 
-✅ done · ✍️ needs Gabriel (research, recordings or his own words, which can’t be made up) · ⚠️ partly done
+✅ done · ⚠️ partly done (reason given) · ⛔ blocked: needs Gabriel or a real participant
 
 ## Research (20 pts)
 
-| Deliverable | Class | File | Status |
-|---|---|---|---|
-| Stakeholder map | 8 | `docs/stakeholder_map.png` | ✅ |
-| Recruiting script and consent statement | 8 | `docs/recruiting_script.md` | ✅ |
-| Interview script | 8 | `docs/interview_script.md` | ✅ |
-| **5 interviews, at least 3 outside my circle**, one file each, named by code and date, with "Consent given" and the date at the top | 8–9 | `docs/P1_2026-12-15.md` … `docs/P4_2026-12-15.md` | ⚠️ 4 of 5 done (3 outside circle ✅). Need P5; confirm consent for P1 and P3 |
-| Storyboard feedback from 2 participants | 10 | `docs/storyboard-feedback.md` (template: `docs/storyboard-feedback-template.md`) | ✍️ |
-| Participant testing of the working app with 2 participants | 14 | `docs/prototype-test.md`, Round 3 | ✅ T1 and T2, with changes made (confirm T1's consent) |
+| Deliverable | Evidence | Status |
+|---|---|---|
+| Stakeholder map, recruiting script, interview script | `docs/stakeholder_map.png`, `docs/recruiting_script.md`, `docs/interview_script.md` | ✅ |
+| 5 initial interviews | `docs/P1_2026-12-15.md` … `docs/P4_2026-12-15.md`, `docs/P5_2026-12-16.md` | ⚠️ 5 on record, all written answers |
+| Participants outside my circle | P1–P4 are classmates in this course, which the brief counts as **inside** the circle. P5 isn't a classmate, but the relationship is “prefer not to say” | ⛔ **0 confirmed outside.** Confirm P5's relationship, and interview more people from outside the course |
+| Consent at the top of each file | P2, P4, P5: yes. P1, P3: not marked on the form | ⛔ get consent from P1 and P3 |
+| Storyboard feedback, 2 participants | `docs/storyboard.png` exists; `docs/storyboard-feedback-template.md` is only a template | ⛔ no feedback collected yet |
+| 2 tests of the working app | `docs/prototype-test.md` Round 3: T1 (bug-bash issues, classmate), T2 (= P4, classmate; tested posting only) | ⚠️ 2 on record, both classmates; T1's consent and task are unconfirmed |
 
 ## Problem definition (10 pts)
 
-| Deliverable | Class | File | Status |
-|---|---|---|---|
-| Affinity wall (15+ notes, grouped, each group named as an “I” statement) | 9 | `docs/affinity-wall.png` | ✅ |
-| Journey map (one participant’s real story, lowest point marked) | 9 | `docs/journey-map.png` | ✅ (P2) |
-| Synthesis paragraph, problem statement (supported by 3+ participants, no solution named), HMW, surprises | 9 | `docs/synthesis.md` | ✅ (add P5 when done) |
-| Comparative analysis: 3 products and one system diagram | 9 | `docs/comparative-analysis.md` | ✅ |
+| Deliverable | Evidence | Status |
+|---|---|---|
+| Affinity wall | `docs/affinity-wall.png` (built from P1–P4; P5 is added in `synthesis.md`) | ✅ |
+| Journey map | `docs/journey-map.png` (P2) | ✅ |
+| Synthesis, problem statement, HMW | `docs/synthesis.md`, supported by P1–P5 | ✅ |
+| Comparative analysis | `docs/comparative-analysis.md` | ✅ |
 
 ## Design (15 pts)
 
-| Deliverable | Class | File | Status |
-|---|---|---|---|
-| Storyboard (6 panels) | 10 | `docs/storyboard.png` | ✅ (revise after storyboard feedback) |
-| MVP | 10 | `docs/mvp.md` | ✅ |
-| Platform decision | 10 | `docs/platform-decision.md` | ✅ |
-| Wireframes, revised after the prototype test | 11 | `docs/wireframes.jpg`, `docs/wireframes/` | ✅ |
-| Paper prototype test, with a documented change | 11 | `docs/prototype-test.md`, Round 1 | ✅ (fill in the date, tester code and “based on” interview line) |
+| Deliverable | Evidence | Status |
+|---|---|---|
+| Storyboard (6 panels) | `docs/storyboard.png` | ✅ (no revision until there's feedback) |
+| MVP, platform decision | `docs/mvp.md`, `docs/platform-decision.md` (also linked from `docs/design/`) | ✅ |
+| Wireframes, revised after testing | `docs/wireframes.jpg`, `docs/wireframes/`, `docs/brand/` | ✅ |
+| Paper prototype test and change | `docs/prototype-test.md` Round 1 | ⚠️ the feedback and changes are recorded; date, tester code and source interview were never written down |
 
 ## Technical build (25 pts)
 
-| Deliverable | Class | File | Status |
-|---|---|---|---|
-| App created in the repo root, README merged from the class template | 11 | `README.md`, `src/` | ✅ |
-| Every screen built and linked | 12 | `src/app/` | ✅ |
-| Stored data, not sample data, still there after a restart | 13 | Supabase (`supabase/`, `src/lib/`) | ✅ |
-| Database schema | 13 | `DATABASE-SCHEMA.md` | ✅ |
-| Empty, loading and error states on every screen | 14 | `src/components/ui.tsx`, every screen | ✅ |
-| Bug bash: every urgent and high issue closed | 14 | GitHub Issues #1, #2; `docs/prototype-test.md`, Round 2 | ✅ |
-| Live link at the top of the README | 11, brief | https://heretohelp.vercel.app | ✅ |
-| Home screen screenshot in Expo Go | 11 | `docs/expo-go-home.png` | ✍️ |
-| Screen recording of every screen in Expo Go, showing data saved after a restart; link at the top of the README | 12, 13, brief | README “Demo video” line | ✍️ |
+| Deliverable | Evidence | Status |
+|---|---|---|
+| All screens, stored data, schema | `src/app/`, `supabase/`, `DATABASE-SCHEMA.md` | ✅ |
+| Empty, loading and error states | `src/components/ui.tsx`, every screen | ✅ |
+| Bug bash, urgent and high issues closed | GitHub Issues #1 and #2 (closed) | ✅ |
+| Live web app | https://heretohelp.vercel.app (returned 200 on 2026-12-16) | ✅ |
+| Expo Go screenshot, screen recording, and data still there after a restart | none in the repo | ⛔ needs a recording from a real phone |
 
 ## Technical understanding (15 pts)
 
-| Deliverable | Class | File | Status |
-|---|---|---|---|
-| System diagram that matches the code | 10, 14 | `docs/system-diagram.png` (+ `.md`, `.mmd`) | ✅ updated for Supabase and the live map |
-| Code trace of one action | 12 | `docs/code-trace.md` | ⚠️ AI trace done; “In my own words” and questions are Gabriel’s |
-| Code defense without AI | 15 | in class | ✍️ practice with `docs/code-trace.md` |
+| Deliverable | Evidence | Status |
+|---|---|---|
+| System diagram | `docs/system-diagram.png` | ✅ |
+| Code trace | `docs/code-trace.md`: line numbers checked 2026-12-16, plus Gabriel's own words and the corrections | ✅ |
+| Defense prep | `docs/defense-guide.md` | ✅ |
 
 ## Process (10 pts)
 
-| Deliverable | File | Status |
+| Deliverable | Evidence | Status |
 |---|---|---|
-| PRD, AGENTS and PROGRESS | `PRD.md`, `AGENTS.md`, `PROGRESS.md` | ✅ |
-| Context file templates | `docs/PRD-template.md`, `docs/AGENTS-template.md` | ✅ |
-| Prompting log | `docs/prompting-log.md` | ✅ (keep adding) |
-| Skills | `.github/skills/` | ✅ |
-| Commits each week | Git history | ✅ |
+| PRD, AGENTS, PROGRESS | root files | ✅ |
+| Prompting log | `docs/prompting-log.md`, with an end-of-project “What I understood” section | ✅ (the per-row column wasn't filled at the time) |
 
 ## Presentation and reflection (5 pts)
 
-| Deliverable | File | Status |
+| Deliverable | Evidence | Status |
 |---|---|---|
-| Final presentation slides (6 slides: problem, research, participant, design decision, data flow, next steps; demo has no slide) | Claude slide deck “HereToHelp — Final presentation” | ⚠️ built; fill in the numbers, the quote and the finding from your interviews |
-| Reflection: a problem and how you addressed it | `reflection.md` (the grading table says `docs/`; the repo structure in the brief shows the root) | ✍️ your own words |
+| Reflection | `reflection.md` (root), Gabriel's words | ✅ |
+| Slides | Claude slide deck “HereToHelp — Final presentation” (not in the repo) | ✅ updated with the interview counts and classification. Gabriel reports he has already presented; no recording of it is on file |
 
-## Privacy (applies to every file)
+## Checks run on 2026-12-16
+`npm run typecheck` ✅ · `npm run lint` ✅ · `npx expo export --platform web` ✅ · live site returns HTTP 200. Nothing was tested on a phone. The full sign-up → offer help → chat flow was run on a local web build with stand-in data, not in production.
 
-- Participants are P1, P2 … No last names, phone numbers, emails, home addresses or face photos.
-- Keep the key that links codes to names outside GitHub.
-- Never commit `.env.local` (it’s in `.gitignore`).
+## Privacy
+Participant codes only. Raw survey exports and the code-to-name key stay outside GitHub. `.env.local` is never committed.

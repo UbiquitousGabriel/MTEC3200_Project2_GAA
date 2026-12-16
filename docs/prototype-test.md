@@ -9,9 +9,11 @@ This file has three rounds, in the order the class did them:
 
 # Round 1: Paper prototype test (Class 11)
 
+> **What's on record:** the tester's feedback below (a false choice at the start, the design looked “ugly”, they disliked the circles, and it needed more character), recorded as paraphrases, not quotes. The changes it led to were made: one “Get started” button on the welcome screen, and the HereToHelp brand. See `docs/wireframes.jpg` for the revised wireframes and `docs/brand/` for the redesign. Anything else not written down at the time is marked “not recorded”.
+
 **Prototype:** low-fidelity wireframes (`docs/wireframe-slides.html` / `docs/wireframes/`)
 **Core flow tested:** a helper finds a nearby request, offers help, and contacts the person who asked
-**Date:** YYYY-MM-DD · **Tester:** [code, e.g. T1 — classmate] · **Facilitator:** Gabriel A. Aguilar
+**Date:** not recorded (the test task was written 2026-11-17; see `docs/prompting-log.md`) · **Tester:** a classmate; code not recorded · **Facilitator:** Gabriel A. Aguilar
 
 ---
 
@@ -19,13 +21,13 @@ This file has three rounds, in the order the class did them:
 
 > You have a free hour this afternoon and want to use it to help someone in your neighborhood. Find a person close by who needs a hand today, and let them know you're on your way.
 
-**Based on:** _[the interview this comes from — e.g. "P3 said they had a free afternoon and wanted to help but didn't know who needed it." Replace with the real situation from your notes.]_
+**Based on:** not recorded. The task was written before the interviews were collected, so it isn't tied to one participant's story.
 
 **Done when:** the tester has sent a message to the person they chose to help.
 
 ### Task checklist (from Prof. Dora's slide)
 - [x] Short scenario that gives the tester a goal
-- [ ] Based on a real situation from an interview (fill in the line above)
+- [ ] Based on a real situation from an interview (not met: the interviews came later)
 - [x] Describes what to accomplish, not which buttons to press
 - [x] Clear end point
 - [x] Doesn't name a button, label, or screen (no "map," "swipe," "I can help," "chat," "send")
@@ -113,12 +115,12 @@ No urgent or high issues are open.
 ## Participant 1
 
 - **Code and date:** T1 · 2026-12-08
-- **Who they are:** classmate · **Inside / outside my circle:** [confirm]
-- **Consent given:** [confirm]
+- **Who they are:** classmate in this course, so **inside my circle** · **Context:** these are the issues filed during the Class 14 bug bash, used as a test record. Whether this counts as a full participant test still needs confirming.
+- **Consent given:** not recorded
 - **Where they paused:** typing a message, because they couldn't see the text box
-- **Where they tapped the wrong thing:** [not recorded]
+- **Where they tapped the wrong thing:** not recorded
 - **What they said (from their GitHub issues):** “Text bar doesn't go up when typing. Cant see what you are typing.” · “The icon on the map is tilted to the left.”
-- **Completed the task?** [confirm]
+- **Completed the task?** not recorded
 - **“What would make you actually use this?”** “If I needed help.”
 - **“What did you expect to happen?”** The text box would move up above the keyboard
 - **“What was confusing?”** Not being able to see what they were typing; the tilted map pins looked broken
@@ -126,7 +128,8 @@ No urgent or high issues are open.
 ## Participant 2
 
 - **Code and date:** T2 (same person as interview P4) · 2026-12-15
-- **Who they are:** classmate · **Inside / outside my circle:** outside (“barely know him”)
+- **Who they are:** classmate in this course, so **inside my circle** (said they “barely know him”)
+- **Task actually done:** make an account and post a request. They did not try the helper or chat part
 - **Consent given:** Yes (typed on the form)
 - **Where they paused:** after posting: “I paused for a second on the post confirmation screen trying to figure out where my request went until I refreshed the feed.”
 - **Where they tapped the wrong thing:** none reported

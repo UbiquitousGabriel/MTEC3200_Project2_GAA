@@ -35,18 +35,24 @@ Because the request is now `matched`, it no longer appears on the map or in Requ
 
 ## In my own words
 
-> **Gabriel: write this part yourself** (Class 12 Studio Activity, step 5). Open each file above, find each line, and explain the flow the way you'd say it to your group. Use your words, not the AI's.
+_Written by Gabriel on 2026-12-16 (lightly copyedited). This is my explanation; the corrections below it are separate._
 
-1.
-2.
-3.
-4.
+1. When a user offers help, the request goes from the app to Supabase.
+2. Supabase checks permissions and whether the request is still available, then marks it as taken.
+3. The answer comes back to the app, which creates a conversation between the two people.
+4. The screen updates with the new information and takes the helper to the chat.
+
+On the data: HereToHelp uses Supabase as its backend. Row Level Security controls which information each person is allowed to see or change, and the data lives in a PostgreSQL database. The map is drawn with Leaflet.
+
+### Corrections after checking the code (not part of my answer)
+- The chat is created **inside the database**, by the `offer_help()` function, in the same step that marks the request `matched`. The app doesn't create it afterward; it just receives the chat id and opens `/chat/<id>`.
+- The request row is **locked** (`for update`) while this happens, so two helpers can't take it at the same moment.
+- After saving, the app reloads all the tables (`refresh()` → `fetchAll()`), and it also checks for new data every 5 seconds.
+- Leaflet draws the map on **both** platforms: inside a WebView on the phone (`LiveMap.tsx`) and an iframe on the web (`LiveMap.web.tsx`).
 
 ## Follow-up questions I asked
 
-> Write down any step you asked the AI to explain again, and what it said, e.g. "Explain step 9 in simpler terms."
-
--
+- None recorded.
 
 ## Questions I couldn't answer in class
 

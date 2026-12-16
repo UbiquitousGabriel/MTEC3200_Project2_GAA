@@ -30,3 +30,14 @@ What I asked the AI (Claude), what came back, and what I changed. **The "What I 
   - how the map gets its pins (`LiveMap` + `map-html.ts`) and why locations are blurred
   - what the demo neighbors are (`supabase/seed.sql`)
   - how Expo Router turns files into screens
+
+
+## What I understood (written 2026-12-16)
+
+_Gabriel's own summary, added after the project ended. It isn't tied to individual rows above, because I didn't fill that column at the time._
+
+- My most valuable sessions were reviewing and verifying Claude's work, more than the prompting itself.
+- I developed the visual style through prompt engineering with ChatGPT.
+- Milestones: the style, getting Supabase and the database running, and the live map.
+- My role: project manager, ideator and art director. Claude was the main software engineer and database manager.
+- The hardest part for me was the Expo terminal and tunnel setup; I followed Claude's troubleshooting steps.

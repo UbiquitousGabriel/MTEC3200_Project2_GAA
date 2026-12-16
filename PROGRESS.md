@@ -4,6 +4,18 @@ Running log of code and design changes, newest first. The AI agent adds an entry
 
 ---
 
+## 2026-12-16 — Final evidence pass
+
+- Corrected participant classification: P1–P4 are classmates in this course, which the brief counts as inside the circle.
+- Added P5 (`docs/P5_2026-12-16.md`), a non-classmate written interview. Updated `docs/synthesis.md`; the problem statement is now supported by P1–P5.
+- Filled the known gaps honestly: the Round 1 test details are marked “not recorded”, T1 and T2 are scoped to what they actually did.
+- Added Gabriel's own words to `docs/code-trace.md`, `reflection.md` and `docs/prompting-log.md`.
+- Added `docs/defense-guide.md` and `docs/design/platform-decision.md` (a pointer).
+- Rewrote `docs/SUBMISSION-CHECKLIST.md` as a status index.
+- No code changed. Typecheck, lint and web export pass.
+
+---
+
 ## 2026-12-15 — Research from the interview forms
 
 - Added interviews `docs/P1_2026-12-15.md` … `P4` from classmates' written forms (P2–P4 outside my circle).
