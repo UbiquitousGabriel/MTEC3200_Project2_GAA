@@ -2,7 +2,7 @@
 # HereToHelp
 
 **Live app:** https://heretohelp.vercel.app (opens on any phone or computer; Supabase keeps the data)
-**Expo Go screen recording:** not provided yet. A recording from a real phone is still needed (see the checklist)
+**Expo Go screen recording:** recorded on an Android phone on 2026-12-16 (2 min 19 s; sign in, sign up, map, post, chat, buddy, report, profile). _Link to be added._ Screenshot: [`docs/expo-go-home.png`](docs/expo-go-home.png)
 **Expo Go:** run it from this repo with `npx expo start --tunnel`. The tunnel link works only while that terminal is running (see How to run)
 **Team:** Gabriel A. Aguilar (solo)
 
