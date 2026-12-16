@@ -116,7 +116,7 @@ No urgent or high issues are open.
 
 - **Code and date:** T1 · 2026-12-08
 - **Who they are:** classmate in this course, so **inside my circle** · **Context:** these are the issues filed during the Class 14 bug bash, used as a test record. Whether this counts as a full participant test still needs confirming.
-- **Consent given:** not recorded
+- **Consent given:** Yes, confirmed by Gabriel on 2026-12-16
 - **Where they paused:** typing a message, because they couldn't see the text box
 - **Where they tapped the wrong thing:** not recorded
 - **What they said (from their GitHub issues):** “Text bar doesn't go up when typing. Cant see what you are typing.” · “The icon on the map is tilted to the left.”

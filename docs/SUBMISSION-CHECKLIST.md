@@ -11,9 +11,9 @@ Every deliverable from the Project 2 brief and Classes 8–14, mapped to its evi
 | Stakeholder map, recruiting script, interview script | `docs/stakeholder_map.png`, `docs/recruiting_script.md`, `docs/interview_script.md` | ✅ |
 | 5 initial interviews | `docs/P1_2026-12-15.md` … `docs/P4_2026-12-15.md`, `docs/P5_2026-12-16.md` | ⚠️ 5 on record, all written answers |
 | Participants outside my circle | P1–P4 are classmates in this course, which the brief counts as **inside** the circle. P5 isn't a classmate, but the relationship is “prefer not to say” | ⛔ **0 confirmed outside.** Confirm P5's relationship, and interview more people from outside the course |
-| Consent at the top of each file | P2, P4, P5: yes. P1, P3: not marked on the form | ⛔ get consent from P1 and P3 |
+| Consent at the top of each file | P2, P4, P5: yes on the form. P1, P3: confirmed by Gabriel on 2026-12-16 | ✅ |
 | Storyboard feedback, 2 participants | `docs/storyboard.png` exists; `docs/storyboard-feedback-template.md` is only a template | ⛔ no feedback collected yet |
-| 2 tests of the working app | `docs/prototype-test.md` Round 3: T1 (bug-bash issues, classmate), T2 (= P4, classmate; tested posting only) | ⚠️ 2 on record, both classmates; T1's consent and task are unconfirmed |
+| 2 tests of the working app | `docs/prototype-test.md` Round 3: T1 (bug-bash issues, classmate), T2 (= P4, classmate; tested posting only) | ⚠️ 2 on record, both classmates; T1's consent was confirmed on 2026-12-16; T1's task is not recorded |
 
 ## Problem definition (10 pts)
 
