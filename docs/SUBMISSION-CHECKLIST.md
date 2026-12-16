@@ -21,7 +21,9 @@ Every deliverable from the Project 2 brief and Classes 8–14, mapped to its evi
 |---|---|---|
 | Affinity wall | `docs/affinity-wall.png` (built from P1–P4; P5–P9 are added in `synthesis.md`) | ✅ |
 | Journey map | `docs/journey-map.png` (P2) | ✅ |
-| Synthesis, problem statement, HMW | `docs/synthesis.md`, supported by P1–P9 | ✅ |
+| Synthesis | `docs/synthesis.md`, supported by P1–P9 | ✅ |
+| Problem statement | `docs/problem-statement.md` | ✅ |
+| How Might We | `docs/hmw.md` | ✅ |
 | Comparative analysis | `docs/comparative-analysis.md` | ✅ |
 
 ## Design (15 pts)
