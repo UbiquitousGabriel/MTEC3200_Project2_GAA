@@ -41,7 +41,7 @@ Every deliverable from the Project 2 brief and Classes 8–14, mapped to its evi
 | Empty, loading and error states | `src/components/ui.tsx`, every screen | ✅ |
 | Bug bash, urgent and high issues closed | GitHub Issues #1 and #2 (closed) | ✅ |
 | Live web app | https://heretohelp.vercel.app (returned 200 on 2026-12-16) | ✅ |
-| Expo Go screenshot, screen recording, and data still there after a restart | `docs/expo-go-home.png`; recording made 2026-12-16 on an Android phone (kept out of the repo because it shows personal emails; link to be added) | ⚠️ recorded; link pending. Doesn't clearly show closing and reopening the app |
+| Expo Go screenshot, screen recording, and data still there after a restart | `docs/expo-go-home.png`; `docs/expo-go-recording.mp4`, recorded 2026-12-16 on an Android phone in Expo Go (personal emails and one test title blurred) | ✅ recorded. Doesn't clearly show closing and reopening the app |
 
 ## Technical understanding (15 pts)
 
