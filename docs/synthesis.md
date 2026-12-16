@@ -2,7 +2,7 @@
 
 From 5 interviews: `docs/P1_2026-12-15.md` … `docs/P4_2026-12-15.md` (written form, Dec 15, 2026) and `docs/P5_2026-12-16.md` (written questionnaire on Research Journeys, Dec 16, 2026).
 
-**Who counts as outside my circle:** the brief counts classmates in this course as *inside* the circle, so P1–P4 are inside even though P2–P4 said they barely know me. P5 is not a classmate, but chose “prefer not to say” for our relationship, so outside-circle status is not confirmed. **0 confirmed outside-circle interviews so far.** Quotes are the participants' own words. The affinity wall is `docs/affinity-wall.png` and the journey map is `docs/journey-map.png`.
+**Who counts as outside my circle:** the brief counts classmates in this course as *inside* the circle, so P1–P4 are inside even though P2–P4 said they barely know me. P5 is not a classmate and is outside my circle (confirmed by Gabriel on 2026-12-16). **1 outside-circle interview.** Quotes are the participants' own words. The affinity wall is `docs/affinity-wall.png` and the journey map is `docs/journey-map.png`.
 
 ## Participants
 
@@ -12,7 +12,7 @@ From 5 interviews: `docs/P1_2026-12-15.md` … `docs/P4_2026-12-15.md` (written 
 | P2 | 2026-12-15 | inside (course classmate; “barely know him”) | classmate in MTEC3200 | Parts 1–2 |
 | P3 | 2026-12-15 | inside (course classmate; “barely know him”) | classmate in MTEC3200 | Parts 1–2 |
 | P4 | 2026-12-15 | inside (course classmate; “barely know him”) | classmate in MTEC3200 | Parts 1–3 (also app tester T2) |
-| P5 | 2026-12-16 | not a classmate; relationship “prefer not to say” (unconfirmed) | Research Journeys survey | Written questionnaire, 1 question skipped |
+| P5 | 2026-12-16 | outside (not a classmate; confirmed by Gabriel) | Research Journeys survey | Written questionnaire, 1 question skipped |
 
 ## Themes (affinity map)
 
@@ -58,7 +58,7 @@ From 5 interviews: `docs/P1_2026-12-15.md` … `docs/P4_2026-12-15.md` (written 
 
 People who need a small, everyday hand **need a low-pressure way to ask**, because **asking feels uncomfortable and they can't tell who is willing, free or safe.** At the same time, people who want to help have no easy way to find out who needs it. Supported by P1, P2, P3, P4, P5. No solution named.
 
-**Limits:** all five are written answers; four are classmates in this course; outside-circle eligibility is not yet demonstrated.
+**Limits:** all five are written answers; four are classmates in this course; only one participant (P5) is from outside my circle.
 
 ## How Might We
 
