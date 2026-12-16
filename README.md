@@ -15,10 +15,10 @@
 | **Live app** | [heretohelp.vercel.app](https://heretohelp.vercel.app) |
 | **Expo Go screenshot and screen recording** | [Screenshot](docs/expo-go-home.png) · [Recording](docs/expo-go-recording.mp4) |
 | **Research:** stakeholder map, recruiting and interview scripts | [Stakeholder map](docs/stakeholder_map.png) · [Recruiting script](docs/recruiting_script.md) · [Interview script](docs/interview_script.md) |
-| **Research:** 5 interviews, with consent | [P1](docs/P1_2026-12-15.md) · [P2](docs/P2_2026-12-15.md) · [P3](docs/P3_2026-12-15.md) · [P4](docs/P4_2026-12-15.md) · [P5](docs/P5_2026-12-16.md) |
+| **Research:** interviews, with consent (9; 3 outside my circle) | [P1](docs/P1_2026-12-15.md) · [P2](docs/P2_2026-12-15.md) · [P3](docs/P3_2026-12-15.md) · [P4](docs/P4_2026-12-15.md) · [P5](docs/P5_2026-12-16.md) · [P6](docs/P6_2026-12-16.md) · [P7](docs/P7_2026-12-16.md) · [P8](docs/P8_2026-12-16.md) · [P9](docs/P9_2026-12-16.md) |
 | **Problem definition:** affinity wall, journey map, synthesis, problem statement, HMW | [Affinity wall](docs/affinity-wall.png) · [Journey map](docs/journey-map.png) · [Synthesis](docs/synthesis.md) |
 | **Comparative analysis** | [Comparative analysis](docs/comparative-analysis.md) |
-| **Design:** storyboard, MVP, platform decision | [Storyboard](docs/storyboard.png) · [MVP](docs/mvp.md) · [Platform decision](docs/platform-decision.md) |
+| **Design:** storyboard and feedback, MVP, platform decision | [Storyboard](docs/storyboard.png) · [Storyboard feedback](docs/storyboard-feedback.md) · [MVP](docs/mvp.md) · [Platform decision](docs/platform-decision.md) |
 | **Design:** wireframes and brand | [Wireframes](docs/wireframes.jpg) · [Wireframe slides](docs/wireframes/) · [Brand guide](docs/brand/) |
 | **Testing:** paper prototype, bug bash, working-app tests and the changes made | [Prototype and usability tests](docs/prototype-test.md) · [Issues #1, #2 (closed)](https://github.com/UbiquitousGabriel/MTEC3200_Project2_GAA/issues?q=is%3Aissue) |
 | **Build:** context files and data | [PRD](PRD.md) · [AGENTS](AGENTS.md) · [PROGRESS](PROGRESS.md) · [Database schema](DATABASE-SCHEMA.md) · [`supabase/`](supabase/) · [`src/`](src/) |

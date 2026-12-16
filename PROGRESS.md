@@ -4,6 +4,14 @@ Running log of code and design changes, newest first. The AI agent adds an entry
 
 ---
 
+## 2026-12-16 — New Research Journeys responses
+
+- Added interviews P6–P9 (P8 and P9 are outside my circle) and the first storyboard review (`docs/storyboard-feedback.md`, from P7).
+- Updated `docs/synthesis.md`: 9 interviews, 3 outside my circle; new safety and family-first evidence.
+- Excluded one empty test submission (all answers skipped, 33 seconds).
+
+---
+
 ## 2026-12-16 — Final evidence pass
 
 - Corrected participant classification: P1–P4 are classmates in this course, which the brief counts as inside the circle.

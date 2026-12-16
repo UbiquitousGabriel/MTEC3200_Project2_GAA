@@ -9,19 +9,19 @@ Every deliverable from the Project 2 brief and Classes 8–14, mapped to its evi
 | Deliverable | Evidence | Status |
 |---|---|---|
 | Stakeholder map, recruiting script, interview script | `docs/stakeholder_map.png`, `docs/recruiting_script.md`, `docs/interview_script.md` | ✅ |
-| 5 initial interviews | `docs/P1_2026-12-15.md` … `docs/P4_2026-12-15.md`, `docs/P5_2026-12-16.md` | ⚠️ 5 on record, all written answers |
-| Participants outside my circle | P1–P4 are classmates in this course, which the brief counts as **inside** the circle. P5 isn't a classmate, but the relationship is “prefer not to say” | ⚠️ **1 outside (P5, confirmed by Gabriel 2026-12-16).** The brief doesn't give a number; this repo's own target was 3 |
-| Consent at the top of each file | P2, P4, P5: yes on the form. P1, P3: confirmed by Gabriel on 2026-12-16 | ✅ |
-| Storyboard feedback, 2 participants | `docs/storyboard.png` exists; `docs/storyboard-feedback-template.md` is only a template | ⛔ no feedback collected yet |
+| 5 initial interviews | `docs/P1_2026-12-15.md` … `docs/P4_2026-12-15.md`, `docs/P5_2026-12-16.md` … `docs/P9_2026-12-16.md` | ✅ 9 on record, all written answers |
+| Participants outside my circle | P1–P4 are classmates in this course, which the brief counts as **inside** the circle. P5 isn't a classmate, but the relationship is “prefer not to say” | ✅ **3 outside:** P5 (confirmed by Gabriel), P8 and P9 (marked on the form) |
+| Consent at the top of each file | P2, P4–P9: yes on the form. P1, P3: confirmed by Gabriel on 2026-12-16 | ✅ |
+| Storyboard feedback, 2 participants | `docs/storyboard-feedback.md` (reviewer 1: P7) | ⚠️ 1 of 2 |
 | 2 tests of the working app | `docs/prototype-test.md` Round 3: T1 (bug-bash issues, classmate), T2 (= P4, classmate; tested posting only) | ⚠️ 2 on record, both classmates; T1's consent was confirmed on 2026-12-16; T1's task is not recorded |
 
 ## Problem definition (10 pts)
 
 | Deliverable | Evidence | Status |
 |---|---|---|
-| Affinity wall | `docs/affinity-wall.png` (built from P1–P4; P5 is added in `synthesis.md`) | ✅ |
+| Affinity wall | `docs/affinity-wall.png` (built from P1–P4; P5–P9 are added in `synthesis.md`) | ✅ |
 | Journey map | `docs/journey-map.png` (P2) | ✅ |
-| Synthesis, problem statement, HMW | `docs/synthesis.md`, supported by P1–P5 | ✅ |
+| Synthesis, problem statement, HMW | `docs/synthesis.md`, supported by P1–P9 | ✅ |
 | Comparative analysis | `docs/comparative-analysis.md` | ✅ |
 
 ## Design (15 pts)
