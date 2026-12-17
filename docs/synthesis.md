@@ -72,6 +72,7 @@ From 9 interviews: `docs/P1_2026-12-15.md` … `docs/P4_2026-12-15.md` (written 
 From the walkthrough and wireframe reviews in `docs/app-feedback.md`:
 - P7 (inside): "Feels very unsafe to make my needs publicly available to strangers." They would not create an account to try the app, and "would never use an app like this to request help."
 - A1 (outside, no interview): "anyone can join any neighborhood just by writing it down." A trust concern about how neighborhoods are claimed.
+- P-99B13CCB (outside, storyboard reviewer 2): "people often can mask themselves in a digital profile" and the story "doesn't cover cases where it does go wrong." Safety and trust again, plus the imbalance between helper and helped.
 
 These support Theme 2 (trust and safety). They come from two people, so treat them as signals, not findings. The interview counts above are unchanged.
 

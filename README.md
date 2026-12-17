@@ -113,7 +113,7 @@ docs/                research, design and testing
 **Design**
 - MVP: `docs/mvp.md`
 - Platform decision: `docs/platform-decision.md`
-- Storyboard feedback: `docs/storyboard-feedback-P#.md` (template: `docs/storyboard-feedback-template.md`)
+- Storyboard feedback: `docs/storyboard-feedback.md` (template: `docs/storyboard-feedback-template.md`)
 - Wireframes: `docs/wireframes.md`, `docs/wireframes/`, `docs/wireframe-slides.html`
 - Brand: `docs/brand/`
 

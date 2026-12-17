@@ -4,6 +4,12 @@ Running log of code and design changes, newest first. The AI agent adds an entry
 
 ---
 
+## 2026-12-16 — Fourth Research Journeys export: storyboard reviewer 2
+- Added storyboard reviewer 2 (P-99B13CCB, outside my circle, marked on the form) to `docs/storyboard-feedback.md`. Storyboard feedback is now 2 of 2. No change made to the storyboard.
+- `docs/synthesis.md`: one line from reviewer 2 added under later feedback. Interview counts unchanged.
+- `docs/SUBMISSION-CHECKLIST.md`, `docs/app-feedback.md`, `README.md` updated. Fixed the README storyboard file name, which pointed to a pattern instead of the real file.
+- No app code changed.
+
 ## 2026-12-16 — Third Research Journeys export: app feedback
 - Added `docs/app-feedback.md`: wireframe review and walkthrough from P7 (inside) and A1 (new, outside, no interview). The walkthrough is feedback, not an interview.
 - `docs/prototype-test.md`: Participant 3 (P7) recorded as **not completed**; they would not create the account the task needs. Not counted in the two completed tests.

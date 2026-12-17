@@ -21,5 +21,21 @@ Storyboard shown: [`storyboard.png`](storyboard.png) (6 panels, Dana and Jay).
 
 Not built yet; the project has concluded.
 
-## Reviewer 2
-Not yet collected. The brief asks for 2.
+## Reviewer 2: P-99B13CCB (outside my circle)
+**Date:** 2026-12-16 (23:25 UTC) · **Format:** written, on Research Journeys · **Consent:** Yes · **Relationship:** "I don't know the researcher / Stranger" (marked on the form; no interview)
+
+| Question | What they said (summary, short quotes) |
+|---|---|
+| s1 What happened? Anything unclear? | Understood it: Dana asked for help in an app and a stranger helped. "It's not unclear." |
+| s2 Realistic? | "It does not feel realistic." It might work with specific people, but they worry about ulterior motives and safety, and the story "doesn't cover cases where it does go wrong." |
+| s3 Most or least believable | Panel 4 (the meet-up): the reviewer would rather make a few trips than wait for a helper. |
+| s4 Comfort with strangers | They'd need to know the person first, since people "can mask themselves in a digital profile." Once someone has come to help, the helped person can't easily send them away, and the helper ends up without anything in return. |
+| s5 One change | Add some form of payback, so the person being helped doesn't feel they owe something. |
+
+**What I learned:** this is the first review from outside my circle, and it disagrees with reviewer 1 on realism. Both reviews raise trust and safety. This reviewer also raises the imbalance between helper and helped, which the storyboard doesn't address.
+
+**Changes:**
+- Proposed: show some form of payback or reciprocity in the story (reviewer 2).
+- No change made to `storyboard.png`. Reviewer 1 proposed Jay in panel 4, and reviewer 2 criticized panel 4. Whether to revise is Gabriel's decision.
+
+Both reviews are now in, and the brief's two-reviewer requirement is met.

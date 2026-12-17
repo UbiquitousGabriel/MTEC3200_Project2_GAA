@@ -72,5 +72,5 @@ None made to the app. These are next steps only, and the project has concluded: 
 
 - Interviews: **9** (unchanged). Outside my circle: **3** (P5, P8, P9).
 - Wireframe and walkthrough feedback: **2 people** (P7, A1). Outside my circle: **1** (A1).
-- Storyboard feedback: **1 of 2** (unchanged).
+- Storyboard feedback: **2 of 2** (reviewer 2 added; see `storyboard-feedback.md`).
 - Completed working-app tests: **2** (unchanged). Attempted, not completed: **1** (P7).

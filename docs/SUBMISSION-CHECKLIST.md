@@ -12,7 +12,7 @@ Every deliverable from the Project 2 brief and Classes 8–14, mapped to its evi
 | 5 initial interviews | `docs/P1_2026-12-15.md` … `docs/P4_2026-12-15.md`, `docs/P5_2026-12-16.md` … `docs/P9_2026-12-16.md` | ✅ 9 on record, all written answers |
 | Participants outside my circle | P1–P4 are classmates in this course, which the brief counts as **inside** the circle. P5 isn't a classmate, but the relationship is “prefer not to say” | ✅ **3 outside:** P5 (confirmed by Gabriel), P8 and P9 (marked on the form) |
 | Consent at the top of each file | P2, P4–P9: yes on the form. P1, P3: confirmed by Gabriel on 2026-12-16 | ✅ |
-| Storyboard feedback, 2 participants | `docs/storyboard-feedback.md` (reviewer 1: P7) | ⚠️ 1 of 2 |
+| Storyboard feedback, 2 participants | `docs/storyboard-feedback.md` (reviewer 1: P7; reviewer 2: P-99B13CCB, outside my circle) | ✅ 2 of 2 |
 | 2 tests of the working app | `docs/prototype-test.md` Round 3: T1 (bug-bash issues, classmate), T2 (= P4, classmate; tested posting only) | ⚠️ 2 completed on record, both classmates; T1's consent was confirmed on 2026-12-16; T1's task is not recorded. A third attempt (P7, personal circle) did not finish, because they would not create the account the task needs (see `docs/app-feedback.md`) |
 
 ## Problem definition (10 pts)
@@ -30,7 +30,7 @@ Every deliverable from the Project 2 brief and Classes 8–14, mapped to its evi
 
 | Deliverable | Evidence | Status |
 |---|---|---|
-| Storyboard (6 panels) | `docs/storyboard.png` | ✅ (no revision until there's feedback) |
+| Storyboard (6 panels) | `docs/storyboard.png` | ✅ two reviews in; no change made (see `storyboard-feedback.md`) |
 | MVP, platform decision | `docs/mvp.md`, `docs/platform-decision.md` (also linked from `docs/design/`) | ✅ |
 | Wireframes, revised after testing | `docs/wireframes.jpg`, `docs/wireframes/`, `docs/brand/` | ✅ |
 | Wireframe and walkthrough feedback | `docs/app-feedback.md`: P7 (wireframes, walkthrough), A1 (walkthrough) | ✅ recorded. Changes are listed as next steps, not built |
